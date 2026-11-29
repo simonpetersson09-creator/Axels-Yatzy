@@ -170,7 +170,11 @@ export default function HomePage() {
     // keeps the title and trigger anchored throughout opening and closing.
     const position = () => {
       const options = content.querySelector<HTMLElement>('.home-quick-options');
-      const restingHeight = content.offsetHeight - (options?.offsetHeight ?? 0);
+      const statsDetails = content.querySelector<HTMLElement>('.home-stats-details');
+      const statsHeight = statsDetails
+        ? statsDetails.offsetHeight + parseFloat(getComputedStyle(statsDetails).marginTop)
+        : 0;
+      const restingHeight = content.offsetHeight - (options?.offsetHeight ?? 0) - statsHeight;
       const styles = getComputedStyle(screen);
       const available = screen.clientHeight - parseFloat(styles.paddingTop) - parseFloat(styles.paddingBottom);
       const offset = Math.max(0, (available - restingHeight) / 2);
@@ -1009,7 +1013,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          {statsExpanded && (<>
+          {statsExpanded && (<div className="home-stats-details flex flex-col gap-2.5">
           <div className="grid grid-cols-3 gap-2">
             {[
               {
@@ -1077,7 +1081,7 @@ export default function HomePage() {
               <div className="h-0.5 w-8 rounded-full bg-gradient-to-r from-transparent via-game-info/50 to-transparent relative z-10" />
             </div>
           </div>
-          </>)}
+          </div>)}
 
           <div className="absolute top-[calc(100%+0.5rem)] left-0 right-0">
             <div className="text-center mt-2 mb-1">

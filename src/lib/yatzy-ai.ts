@@ -1,11 +1,12 @@
 import { CategoryId, CATEGORIES } from '@/types/yatzy';
 import { calculateScore, getUpperSectionTotal } from '@/lib/yatzy-scoring';
-import { base64ToBytes, createOptimalPlayer, decodeTable, type OptimalPlayer } from '../../supabase/functions/_shared/yatzy/optimal';
+import { createOptimalPlayer, type OptimalPlayer } from '../../supabase/functions/_shared/yatzy/optimal';
+import { loadOptimalTable } from './yatzy-optimal-loader';
 
-// The exact optimal table loads in its own chunk; until it is ready the heuristic plays.
+// Decode off the UI thread; until the identical table is ready the heuristic plays.
 let optimal: OptimalPlayer | null = null;
-export const optimalReady: Promise<void> = import('../../supabase/functions/_shared/yatzy/optimal-table-data')
-  .then(m => { optimal = createOptimalPlayer(decodeTable(base64ToBytes(m.OPTIMAL_TABLE_B64))); })
+export const optimalReady: Promise<void> = loadOptimalTable()
+  .then(table => { optimal = createOptimalPlayer(table); })
   .catch(() => {});
 
 // ─── Names ───────────────────────────────────────────────

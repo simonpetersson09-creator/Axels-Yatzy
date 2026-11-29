@@ -15,6 +15,8 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         success: "bg-game-success text-primary-foreground hover:bg-game-success/90",
         waitingRoom: "waiting-home-button text-primary-foreground",
+        quickChoice: "border border-game-gold/50 bg-background text-game-gold-light active:brightness-95",
+        quickSelected: "home-round-action active:brightness-95",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },

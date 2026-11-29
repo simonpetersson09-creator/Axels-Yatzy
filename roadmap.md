@@ -1,5 +1,11 @@
 # Roadmap – Snabbspel online
 
+## Startsidan – 29 november
+- [x] Håll överdelen stilla även när Dina siffror öppnas och stängs; tidigare 81 px hopp ersatt av högst 0,5 px avrundning i telefon/iPad-proven.
+- [x] Förbered exakt samma optimala tabell i en separat worker med överförd buffer; reservvägen delar upp avkodningen i korta pass när worker inte går att använda.
+- [x] Inaktiva Snabbspelsval får inte guldfärg av hover, så kvarhängande telefonhover inte ser ut som ett valt läge. Valda lägen/antal och tangentbordsfokus bevarade; avbrutet tryck återställer tryckanimationen.
+- [x] 66 riktade tester godkända, alla 2 097 152 tabellvärden identiska och app-/serverval lika. Telefon/iPad stående/liggande, avslutad worker, upprepade/avbrutna tryck samt direkt fyrspelardatormatch och eget kast verifierade utan sidfel. Inga andra app-/serverändringar; fysisk telefon kräver nästa appversion. Root AGENTS.md saknar plats; motorregeln uppdaterad i lib/AGENTS.md.
+
 ## Val i Snabbspel – 28 november
 - [x] Online och Mot datorn över gemensamt val av 2–4 spelare; vanlig onlinesökning bevarad, datormatch startar direkt. Samma gräns för pågående lokala matcher och översättningar för alla 40 språk.
 - [x] 23 riktade tester godkända; direktstart med tre datorer och första kastet verifierade på telefon/iPad stående/liggande, inga sidfel. Avskild onlinesökning skickar tre platser och Avbryt återgår hem; inga riktiga onlinematcher skapade. Bygge OK; fysisk telefon och verklig onlinemotståndare inte verifierade, ändringen kommer i nästa appversion.

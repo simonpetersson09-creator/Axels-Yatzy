@@ -160,6 +160,28 @@ export default function HomePage() {
   useEffect(() => subscribeProfileChanges(() => setProfileVersion(v => v + 1)), []);
   const adInFlightRef = useRef(false);
   const langPickerRef = useRef<HTMLDivElement>(null);
+  const homeScreenRef = useRef<HTMLDivElement>(null);
+  const homeContentRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const screen = homeScreenRef.current;
+    const content = homeContentRef.current;
+    if (!screen || !content) return;
+    // Centre the collapsed page, not the changing accordion height. This
+    // keeps the title and trigger anchored throughout opening and closing.
+    const position = () => {
+      const options = content.querySelector<HTMLElement>('.home-quick-options');
+      const restingHeight = content.offsetHeight - (options?.offsetHeight ?? 0);
+      const styles = getComputedStyle(screen);
+      const available = screen.clientHeight - parseFloat(styles.paddingTop) - parseFloat(styles.paddingBottom);
+      const offset = Math.max(0, (available - restingHeight) / 2);
+      content.style.setProperty('--home-rest-offset', `${offset}px`);
+    };
+    position();
+    const observer = new ResizeObserver(position);
+    observer.observe(screen);
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, []);
   const [showRatePrompt, setShowRatePrompt] = useState(false);
   const [showOnlineNews, setShowOnlineNews] = useState(false);
   const [weeklyRewards, setWeeklyRewards] = useState<WeeklyReward[]>([]);
@@ -622,7 +644,8 @@ export default function HomePage() {
 
   return (
     <div
-      className="app-fixed-screen flex flex-col items-center px-6 py-3 safe-top safe-bottom relative overflow-x-hidden overflow-y-auto [&::-webkit-scrollbar]:hidden"
+      ref={homeScreenRef}
+      className="home-screen app-fixed-screen flex flex-col items-center px-6 py-3 safe-top safe-bottom relative overflow-x-hidden overflow-y-auto [&::-webkit-scrollbar]:hidden"
       style={{ WebkitOverflowScrolling: 'touch', overscrollBehaviorY: 'contain', scrollbarWidth: 'none', msOverflowStyle: 'none' }}
     >
 
@@ -640,7 +663,8 @@ export default function HomePage() {
       />
 
       <motion.div
-        className="relative z-10 flex flex-col items-center gap-4 sm:gap-8 w-full max-w-sm my-auto after:absolute after:top-[calc(100%+0.5rem)] after:left-0 after:w-px after:h-40 after:content-['']"
+        ref={homeContentRef}
+        className="home-content relative z-10 flex shrink-0 flex-col items-center gap-4 sm:gap-8 w-full max-w-sm after:absolute after:top-[calc(100%+0.5rem)] after:left-0 after:w-px after:h-40 after:content-['']"
         variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.15 } } }}
 
         initial="hidden"

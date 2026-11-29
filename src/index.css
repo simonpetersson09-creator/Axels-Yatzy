@@ -76,6 +76,8 @@
 .home-round-action:active { box-shadow: 0 2px 8px hsl(var(--game-gold) / .25); filter: brightness(.95); }
 .home-action.home-quick-expanded { border-radius: 10px 10px 0 0; }
 .home-quick-options { margin-top: calc(-1 * var(--home-gap)); }
+.home-screen { overflow-anchor: none; }
+.home-content { margin-top: var(--home-rest-offset, 0px); }
 .quick-match-panel {
   display: flex;
   flex-direction: column;

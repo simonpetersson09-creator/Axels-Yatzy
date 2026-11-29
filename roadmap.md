@@ -1,5 +1,8 @@
 # Roadmap – Snabbspel online
 
+## Online-knappen – 29 november
+- [x] Användaren valde "Låt det vara": online-knappen i Snabbspel behålls oförändrad; varken levande antal, synlig nedräkning eller mindre online-knapp byggs utan ny begäran. Underlag: 1 451 Snabbspel-starts senaste 30 dagarna, 30 riktiga onlinematcher.
+
 ## Startsidan – 29 november
 - [x] Håll överdelen stilla även när Dina siffror öppnas och stängs; tidigare 81 px hopp ersatt av högst 0,5 px avrundning i telefon/iPad-proven.
 - [x] Förbered exakt samma optimala tabell i en separat worker med överförd buffer; reservvägen delar upp avkodningen i korta pass när worker inte går att använda.

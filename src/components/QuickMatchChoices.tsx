@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Globe, Monitor, Play, Search } from 'lucide-react';
+import { ArrowRight, Globe, Monitor, Play, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/lib/i18n';
 import { quickMatchCopy } from '@/lib/quick-match-copy';
@@ -55,9 +55,10 @@ export function QuickMatchChoices({ onOnline, onComputer, onClose }: Props) {
           ))}
         </div>
       </div>
-      <Button variant="waitingRoom" onClick={start} className="w-full min-h-11 h-auto py-2 whitespace-normal font-display font-bold">
+      <Button variant="default" onClick={start} className="relative w-full min-h-12 h-auto px-10 py-2 whitespace-normal font-display text-base font-bold">
         {mode === 'online' ? <Search /> : <Play />}
         {mode === 'online' ? copy.search : copy.start}
+        <ArrowRight aria-hidden="true" className="absolute right-3" />
       </Button>
     </div>
   );

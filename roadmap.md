@@ -1,5 +1,8 @@
 # Roadmap – Snabbspel online
 
+## Knappnamn i Snabbspel – 29 november
+- [x] Dator / Online i stället för Mot datorn / Online, kortast och lika långa med ikonerna kvar; samma korta form i alla 40 språk, startknappens text oförändrad.
+
 ## Online-knappen – 29 november
 - [x] Användaren valde "Låt det vara": online-knappen i Snabbspel behålls oförändrad; varken levande antal, synlig nedräkning eller mindre online-knapp byggs utan ny begäran. Underlag: 1 451 Snabbspel-starts senaste 30 dagarna, 30 riktiga onlinematcher.
 

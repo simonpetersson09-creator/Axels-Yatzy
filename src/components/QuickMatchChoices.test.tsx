@@ -18,7 +18,7 @@ describe('quick match choices', () => {
   it.each([2, 3, 4])('computer starts directly with %i total players, never online search', players => {
     const onOnline = vi.fn(() => true), onComputer = vi.fn(() => true);
     render(<QuickMatchChoices onOnline={onOnline} onComputer={onComputer} onClose={() => {}} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Mot datorn' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Dator' }));
     fireEvent.click(screen.getByRole('button', { name: String(players) }));
     expect(onComputer).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Starta match' }));
@@ -29,7 +29,7 @@ describe('quick match choices', () => {
     const onComputer = vi.fn(() => true);
     render(<QuickMatchChoices onOnline={() => true} onComputer={onComputer} onClose={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: '4' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Mot datorn' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Dator' }));
     fireEvent.click(screen.getByRole('button', { name: 'Starta match' }));
     fireEvent.click(screen.getByRole('button', { name: 'Starta match' }));
     expect(onComputer).toHaveBeenCalledExactlyOnceWith(4);
@@ -37,7 +37,7 @@ describe('quick match choices', () => {
   it('allows retry when match limit blocks the start', () => {
     const onComputer = vi.fn(() => false);
     render(<QuickMatchChoices onOnline={() => true} onComputer={onComputer} onClose={() => {}} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Mot datorn' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Dator' }));
     fireEvent.click(screen.getByRole('button', { name: 'Starta match' }));
     fireEvent.click(screen.getByRole('button', { name: 'Starta match' }));
     expect(onComputer).toHaveBeenCalledTimes(2);

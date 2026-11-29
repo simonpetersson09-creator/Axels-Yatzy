@@ -478,5 +478,5 @@ export const es: Partial<typeof sv> = {
   resBonusMissed: "Solo {n} puntos para el bonus",
   resYatzy: "¡Yatzy en esta partida!",
   resStreak: "{n} victorias seguidas",
-  resToRecord: "{n} puntos de tu récord",
+  resToRecord: "A {n} puntos de tu récord",
 };

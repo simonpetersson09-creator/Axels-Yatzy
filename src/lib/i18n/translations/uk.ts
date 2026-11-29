@@ -476,8 +476,8 @@ export const uk: Partial<typeof sv> = {
   shopPromoLater: "Не зараз",
   resNewRecord: "Новий рекорд!",
   resBonusGot: "Бонус отримано: {n} з 63",
-  resBonusMissed: "Лише {n} очок до бонусу",
+  resBonusMissed: "До бонусу бракує: {n}",
   resYatzy: "Yatzy у цій грі!",
-  resStreak: "{n} перемоги поспіль",
-  resToRecord: "{n} очок до вашого рекорду",
+  resStreak: "Перемоги поспіль: {n}",
+  resToRecord: "До вашого рекорду: {n}",
 };

@@ -475,8 +475,8 @@ export const pl: Partial<typeof sv> = {
   shopPromoLater: "Nie teraz",
   resNewRecord: "Nowy rekord!",
   resBonusGot: "Bonus zdobyty: {n} z 63",
-  resBonusMissed: "Tylko {n} pkt do bonusu",
+  resBonusMissed: "Do bonusu brakuje: {n} pkt",
   resYatzy: "Yatzy w tej grze!",
-  resStreak: "{n} wygrane z rzędu",
+  resStreak: "Wygrane z rzędu: {n}",
   resToRecord: "{n} pkt do Twojego rekordu",
 };

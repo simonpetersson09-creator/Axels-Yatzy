@@ -476,8 +476,8 @@ export const sl: Partial<typeof sv> = {
   shopPromoLater: "Ne zdaj",
   resNewRecord: "Nov rekord!",
   resBonusGot: "Bonus dosežen: {n} od 63",
-  resBonusMissed: "Le {n} točk do bonusa",
+  resBonusMissed: "Do bonusa manjka: {n}",
   resYatzy: "Yatzy v tej igri!",
-  resStreak: "{n} zmag zapored",
-  resToRecord: "{n} točk do tvojega rekorda",
+  resStreak: "Zmage zapored: {n}",
+  resToRecord: "Do tvojega rekorda manjka: {n}",
 };

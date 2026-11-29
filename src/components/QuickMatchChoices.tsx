@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Globe, Dices, Play, Search } from 'lucide-react';
+import { Globe, Monitor, Play, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/lib/i18n';
 import { quickMatchCopy } from '@/lib/quick-match-copy';
@@ -31,27 +31,31 @@ export function QuickMatchChoices({ onOnline, onComputer, onClose }: Props) {
   };
 
   return (
-    <div className="space-y-3 py-2">
+    <div className="space-y-2 py-1">
       <div className="grid grid-cols-2 gap-2" role="group" aria-label={t('quickMatch')}>
-        <Button variant={mode === 'online' ? 'default' : 'secondary'} aria-pressed={mode === 'online'}
-          onClick={() => setMode('online')} className="h-auto min-h-11 px-2 py-2 whitespace-normal font-display leading-snug">
+        <Button variant={mode === 'computer' ? 'waitingRoom' : 'outline'} aria-pressed={mode === 'computer'}
+          onClick={() => setMode('computer')}
+          className={`h-auto min-h-11 min-w-0 px-2 py-2 whitespace-normal font-display font-bold leading-snug ${mode === 'computer' ? 'ring-1 ring-primary' : 'border-game-info/40 text-foreground'}`}>
+          <Monitor /> <span className="min-w-0 break-words">{copy.computer}</span>
+        </Button>
+        <Button variant={mode === 'online' ? 'waitingRoom' : 'outline'} aria-pressed={mode === 'online'}
+          onClick={() => setMode('online')}
+          className={`h-auto min-h-11 min-w-0 px-2 py-2 whitespace-normal font-display font-bold leading-snug ${mode === 'online' ? 'ring-1 ring-primary' : 'border-game-info/40 text-foreground'}`}>
           <Globe /> <span className="min-w-0 break-words">{copy.online}</span>
         </Button>
-        <Button variant={mode === 'computer' ? 'default' : 'secondary'} aria-pressed={mode === 'computer'}
-          onClick={() => setMode('computer')} className="h-auto min-h-11 px-2 py-2 whitespace-normal font-display leading-snug">
-          <Dices /> <span className="min-w-0 break-words">{copy.computer}</span>
-        </Button>
       </div>
-      <p className="text-center text-sm text-muted-foreground font-medium">{t('selectPlayerCount')}</p>
-      <div className="grid grid-cols-3 gap-2" role="group" aria-label={t('selectPlayerCount')}>
-        {[2, 3, 4].map(count => (
-          <Button key={count} variant={players === count ? 'default' : 'secondary'}
-            aria-pressed={players === count} onClick={() => setPlayers(count)} className="h-11 font-display font-bold tabular-nums">
-            {count}
-          </Button>
-        ))}
+      <div className="flex items-center justify-between gap-2">
+        <p className="min-w-0 break-words text-sm text-muted-foreground font-medium">{t('selectPlayerCount')}</p>
+        <div className="grid shrink-0 grid-cols-3 gap-1" role="group" aria-label={t('selectPlayerCount')}>
+          {[2, 3, 4].map(count => (
+            <Button key={count} variant={players === count ? 'default' : 'outline'}
+              aria-pressed={players === count} onClick={() => setPlayers(count)} className="h-11 w-11 px-0 font-display font-bold tabular-nums">
+              {count}
+            </Button>
+          ))}
+        </div>
       </div>
-      <Button onClick={start} className="w-full min-h-11 h-auto py-3 whitespace-normal font-display font-bold">
+      <Button variant="waitingRoom" onClick={start} className="w-full min-h-11 h-auto py-2 whitespace-normal font-display font-bold">
         {mode === 'online' ? <Search /> : <Play />}
         {mode === 'online' ? copy.search : copy.start}
       </Button>

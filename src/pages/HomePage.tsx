@@ -771,7 +771,7 @@ export default function HomePage() {
               {quickHint && (
                 <div className="home-quick-hint" role="note">{onboardingCopy().hint}</div>
               )}
-              <Button asChild className={`home-action home-quick-primary font-display${showQuickMatch ? ' home-round-action home-quick-expanded' : ''}${quickHint ? ' home-quick-glow' : ''}`}>
+              <Button asChild variant="waitingRoom" className={`home-action home-quick-primary font-display${showQuickMatch ? ' home-quick-expanded' : ''}${quickHint ? ' home-quick-glow' : ''}`}>
               <motion.button
                 data-play-action="quick_match"
                 onClick={() => { if (quickHint) { markQuickHintDone(); setQuickHint(false); } setShowQuickMatch(v => !v); }}

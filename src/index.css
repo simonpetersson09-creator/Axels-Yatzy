@@ -74,6 +74,29 @@
   transition: box-shadow .2s, filter .2s;
 }
 .home-round-action:active { box-shadow: 0 2px 8px hsl(var(--game-gold) / .25); filter: brightness(.95); }
+.home-action.home-quick-expanded { border-radius: 10px 10px 0 0; }
+.home-quick-options { margin-top: calc(-1 * var(--home-gap)); }
+.quick-match-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--home-gap);
+  padding: 10px;
+  border: 1px solid hsl(var(--game-gold) / .6);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  background: hsl(var(--background) / .9);
+}
+.quick-match-control {
+  height: auto;
+  min-height: var(--home-button-height);
+  font-size: var(--home-button-font);
+  font-weight: 700;
+  line-height: 1.15;
+  gap: var(--home-icon-gap);
+}
+.quick-match-control > svg { width: var(--home-button-icon); height: var(--home-button-icon); }
+.quick-match-count { width: var(--home-button-height); }
+.quick-match-label { font-size: var(--home-button-font); font-weight: 700; line-height: 1.15; }
 /* Pågående match-korten på startsidan: samma design (höjd, radie, gradient +
    skugga) som huvudknapparna, men grönt för "Din tur" och guld när motståndaren
    har turen. Kontainern har klassen .home-actions-stack och ärver därmed

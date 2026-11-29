@@ -743,7 +743,7 @@ export default function HomePage() {
               {quickHint && (
                 <div className="home-quick-hint" role="note">{onboardingCopy().hint}</div>
               )}
-              <Button asChild className={`home-action home-quick-primary font-display${quickHint ? ' home-quick-glow' : ''}`}>
+              <Button asChild className={`home-action home-quick-primary font-display${showQuickMatch ? ' home-round-action home-quick-expanded' : ''}${quickHint ? ' home-quick-glow' : ''}`}>
               <motion.button
                 data-play-action="quick_match"
                 onClick={() => { if (quickHint) { markQuickHintDone(); setQuickHint(false); } setShowQuickMatch(v => !v); }}
@@ -759,7 +759,7 @@ export default function HomePage() {
               <AnimatePresence>
                 {showQuickMatch && (
                   <motion.div
-                    className="space-y-2 overflow-hidden"
+                    className="home-quick-options overflow-hidden"
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}

@@ -31,31 +31,32 @@ export function QuickMatchChoices({ onOnline, onComputer, onClose }: Props) {
   };
 
   return (
-    <div className="space-y-2 py-1">
+    <div className="quick-match-panel" role="group" aria-label={t('quickMatch')}>
       <div className="grid grid-cols-2 gap-2" role="group" aria-label={t('quickMatch')}>
-        <Button variant={mode === 'computer' ? 'waitingRoom' : 'outline'} aria-pressed={mode === 'computer'}
+        <Button variant={mode === 'computer' ? 'default' : 'outline'} aria-pressed={mode === 'computer'}
           onClick={() => setMode('computer')}
-          className={`h-auto min-h-11 min-w-0 px-2 py-2 whitespace-normal font-display font-bold leading-snug ${mode === 'computer' ? 'ring-1 ring-primary' : 'border-game-info/40 text-foreground'}`}>
+          className={`quick-match-control min-w-0 px-2 py-2 whitespace-normal font-display ${mode === 'computer' ? 'home-round-action' : 'border-game-gold/50 text-game-gold-light'}`}>
           <Monitor /> <span className="min-w-0 break-words">{copy.computer}</span>
         </Button>
-        <Button variant={mode === 'online' ? 'waitingRoom' : 'outline'} aria-pressed={mode === 'online'}
+        <Button variant={mode === 'online' ? 'default' : 'outline'} aria-pressed={mode === 'online'}
           onClick={() => setMode('online')}
-          className={`h-auto min-h-11 min-w-0 px-2 py-2 whitespace-normal font-display font-bold leading-snug ${mode === 'online' ? 'ring-1 ring-primary' : 'border-game-info/40 text-foreground'}`}>
+          className={`quick-match-control min-w-0 px-2 py-2 whitespace-normal font-display ${mode === 'online' ? 'home-round-action' : 'border-game-gold/50 text-game-gold-light'}`}>
           <Globe /> <span className="min-w-0 break-words">{copy.online}</span>
         </Button>
       </div>
       <div className="flex items-center justify-between gap-2">
-        <p className="min-w-0 break-words text-sm text-muted-foreground font-medium">{t('selectPlayerCount')}</p>
+        <p className="quick-match-label min-w-0 break-words text-foreground font-display">{t('selectPlayerCount')}</p>
         <div className="grid shrink-0 grid-cols-3 gap-1" role="group" aria-label={t('selectPlayerCount')}>
           {[2, 3, 4].map(count => (
             <Button key={count} variant={players === count ? 'default' : 'outline'}
-              aria-pressed={players === count} onClick={() => setPlayers(count)} className="h-11 w-11 px-0 font-display font-bold tabular-nums">
+              aria-pressed={players === count} onClick={() => setPlayers(count)}
+              className={`quick-match-control quick-match-count px-0 font-display tabular-nums ${players === count ? 'home-round-action' : 'border-game-gold/50 text-game-gold-light'}`}>
               {count}
             </Button>
           ))}
         </div>
       </div>
-      <Button variant="default" onClick={start} className="relative w-full min-h-12 h-auto px-10 py-2 whitespace-normal font-display text-base font-bold">
+      <Button variant="default" onClick={start} className="quick-match-control home-round-action relative w-full px-10 py-2 whitespace-normal font-display">
         {mode === 'online' ? <Search /> : <Play />}
         {mode === 'online' ? copy.search : copy.start}
         <ArrowRight aria-hidden="true" className="absolute right-3" />

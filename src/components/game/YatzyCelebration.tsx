@@ -140,7 +140,7 @@ export function YatzyCelebration({ show, onComplete, celebrationId }: YatzyCeleb
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: cel ? 0.3 : 0.9, ease: 'easeOut' } }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: cel ? 0.3 : 0.7, ease: 'easeOut' }}
         >
           {/* Backdrop glow */}
           <motion.div
@@ -195,10 +195,10 @@ export function YatzyCelebration({ show, onComplete, celebrationId }: YatzyCeleb
           {/* Main text */}
           <motion.div
             className="relative flex flex-col items-center gap-2"
-            initial={{ scale: 0, rotate: -10 }}
-            animate={{ scale: [0, 1.3, 1], rotate: [-10, 3, 0] }}
+            initial={cel ? { scale: 0, rotate: -10 } : { opacity: 0, scale: 0.9, y: 18, filter: 'blur(10px)' }}
+            animate={cel ? { scale: [0, 1.3, 1], rotate: [-10, 3, 0] } : { opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
             exit={cel ? { scale: 0, opacity: 0 } : { opacity: 0, scale: 1.04, transition: { duration: 0.9, ease: 'easeOut' } }}
-            transition={{ duration: 0.2, ease: [0.34, 1.56, 0.64, 1] }}
+            transition={cel ? { duration: 0.2, ease: [0.34, 1.56, 0.64, 1] } : { duration: 0.85, delay: 0.2, ease: [0.22, 0.61, 0.36, 1] }}
           >
             <span
               className="font-display font-black text-6xl sm:text-7xl tracking-wider"
@@ -214,9 +214,9 @@ export function YatzyCelebration({ show, onComplete, celebrationId }: YatzyCeleb
             <motion.span
               className="font-display font-bold text-2xl"
               style={{ color: 'hsl(42 90% 65%)', textShadow: '0 2px 10px rgba(245,185,66,0.4)' }}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15 }}
+              transition={cel ? { delay: 0.15 } : { delay: 0.6, duration: 0.7, ease: 'easeOut' }}
             >
               +50
             </motion.span>

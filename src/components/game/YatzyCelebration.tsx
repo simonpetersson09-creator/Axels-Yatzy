@@ -44,20 +44,26 @@ const GOLD_RAIN = [
   'linear-gradient(135deg, #FFE08A, #E8A33D 50%, #9C6A1E)',
   'linear-gradient(135deg, #FFFFFF, #F3E5C0 55%, #D9B870)',
 ];
+const STAR = 'polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%)';
+const RAIN_MS = 3200;
 function useGoldRain(show: boolean) {
   return useMemo(() => {
     if (!show) return [];
-    return Array.from({ length: 70 }, (_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      drift: (Math.random() - 0.5) * 60,
-      spin: 360 + Math.random() * 540,
-      fill: GOLD_RAIN[i % GOLD_RAIN.length],
-      w: 5 + Math.random() * 5,
-      h: 9 + Math.random() * 7,
-      delay: Math.random() * 0.35,
-      round: i % 5 === 0,
-    }));
+    return Array.from({ length: 56 }, (_, i) => {
+      const kind = i % 7 === 0 ? 'star' : i % 4 === 0 ? 'coin' : 'leaf';
+      const w = kind === 'star' ? 14 + Math.random() * 8 : kind === 'coin' ? 10 + Math.random() * 5 : 9 + Math.random() * 6;
+      return {
+        id: i, kind,
+        left: 3 + Math.random() * 94,
+        drift: (Math.random() - 0.5) * 70,
+        flips: 2 + Math.random() * 2,
+        tilt: (Math.random() - 0.5) * 120,
+        fill: GOLD_RAIN[i % GOLD_RAIN.length],
+        w, h: kind === 'leaf' ? w * (1.6 + Math.random() * 0.5) : w,
+        delay: Math.random() * 0.9,
+        dur: 2.0 + Math.random() * 0.4,
+      };
+    });
   }, [show]);
 }
 
@@ -66,6 +72,15 @@ export function YatzyCelebration({ show, onComplete, celebrationId }: YatzyCeleb
   const cel = getCelebration(celebrationId);
   const confetti = useConfetti(show && !!cel, cel);
   const goldRain = useGoldRain(show && !cel);
+  // The rain outlives the text so it can fall slowly; it never blocks taps.
+  const [raining, setRaining] = useState(false);
+  useEffect(() => {
+    if (!show || cel) return;
+    setRaining(true);
+    const t = setTimeout(() => setRaining(false), RAIN_MS);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [show]);
   // Stash callback in a ref so timer doesn't restart on every parent render.
   const onCompleteRef = useRef(onComplete);
   useEffect(() => { onCompleteRef.current = onComplete; }, [onComplete]);
@@ -83,6 +98,41 @@ export function YatzyCelebration({ show, onComplete, celebrationId }: YatzyCeleb
   }, [show]);
 
   return (
+    <>
+    <AnimatePresence>
+      {raining && (
+        <motion.div className="fixed inset-0 z-[99] pointer-events-none overflow-hidden" aria-hidden
+          style={{ perspective: 600 }} initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
+          {goldRain.map((p) => (
+            <motion.div
+              key={p.id}
+              className="absolute"
+              style={{
+                left: `${p.left}%`, top: -40, width: p.w, height: p.h,
+                borderRadius: p.kind === 'coin' ? '50%' : p.kind === 'leaf' ? '3px' : 0,
+                clipPath: p.kind === 'star' ? STAR : undefined,
+                background: p.fill,
+                boxShadow: p.kind === 'star' ? undefined : '0 0 10px rgba(255,214,120,0.45), inset 0 0 2px rgba(255,255,255,0.6)',
+                filter: p.kind === 'star' ? 'drop-shadow(0 0 6px rgba(255,220,140,0.9))' : undefined,
+                willChange: 'transform, opacity',
+                backfaceVisibility: 'visible',
+              }}
+              initial={{ y: 0, x: 0, rotateX: 0, rotateZ: p.tilt, opacity: 0 }}
+              animate={{
+                y: '108vh',
+                x: [0, p.drift, -p.drift * 0.6, p.drift * 0.4, 0],
+                rotateX: p.kind === 'leaf' ? [0, 360 * p.flips] : 0,
+                rotateY: p.kind === 'coin' ? [0, 360 * p.flips] : 0,
+                rotateZ: p.kind === 'star' ? [p.tilt, p.tilt + 180] : p.tilt,
+                opacity: [0, 1, 1, 1, 0],
+              }}
+              transition={{ duration: p.dur, delay: p.delay, ease: [0.25, 0.1, 0.55, 1],
+                x: { duration: p.dur, delay: p.delay, ease: 'easeInOut' } }}
+            />
+          ))}
+        </motion.div>
+      )}
+    </AnimatePresence>
     <AnimatePresence>
       {visible && (
         <motion.div
@@ -135,25 +185,6 @@ export function YatzyCelebration({ show, onComplete, celebrationId }: YatzyCeleb
             >{p.emoji}</motion.div>
           ))}
 
-          {goldRain.map((p) => (
-            <motion.div
-              key={`g${p.id}`}
-              className="absolute"
-              style={{
-                left: `${p.left}%`, top: -20, width: p.round ? p.w : p.w,
-                height: p.round ? p.w : p.h, borderRadius: p.round ? '50%' : 1.5,
-                background: p.fill, boxShadow: '0 0 6px rgba(245,196,81,0.55)',
-              }}
-              initial={{ y: 0, x: 0, rotateY: 0, rotateZ: 0, opacity: 0 }}
-              animate={{
-                y: '105vh', x: [0, p.drift, -p.drift * 0.5, p.drift * 0.3],
-                rotateY: [0, p.spin], rotateZ: [0, p.spin * 0.25],
-                opacity: [0, 1, 1, 0.9, 0],
-              }}
-              transition={{ duration: 1.25, delay: p.delay * 0.5, ease: [0.3, 0.1, 0.6, 1] }}
-            />
-          ))}
-
           {cel && (
             <motion.span className="absolute text-7xl" style={{ top: '22%' }} aria-hidden
               initial={{ scale: 0, y: 30 }} animate={{ scale: [0, 1.4, 1], y: 0 }} transition={{ duration: 0.4 }}>
@@ -193,5 +224,6 @@ export function YatzyCelebration({ show, onComplete, celebrationId }: YatzyCeleb
         </motion.div>
       )}
     </AnimatePresence>
+    </>
   );
 }

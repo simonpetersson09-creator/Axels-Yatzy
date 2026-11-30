@@ -38,10 +38,34 @@ function useConfetti(show: boolean, cel: Celebration | null) {
   }, [show]);
 }
 
+// Default Yatzy look: soft gold rain from the top that shimmers as it turns.
+const GOLD_RAIN = [
+  'linear-gradient(135deg, #FFF3C4, #F5C451 45%, #B8822A)',
+  'linear-gradient(135deg, #FFE08A, #E8A33D 50%, #9C6A1E)',
+  'linear-gradient(135deg, #FFFFFF, #F3E5C0 55%, #D9B870)',
+];
+function useGoldRain(show: boolean) {
+  return useMemo(() => {
+    if (!show) return [];
+    return Array.from({ length: 70 }, (_, i) => ({
+      id: i,
+      left: Math.random() * 100,
+      drift: (Math.random() - 0.5) * 60,
+      spin: 360 + Math.random() * 540,
+      fill: GOLD_RAIN[i % GOLD_RAIN.length],
+      w: 5 + Math.random() * 5,
+      h: 9 + Math.random() * 7,
+      delay: Math.random() * 0.35,
+      round: i % 5 === 0,
+    }));
+  }, [show]);
+}
+
 export function YatzyCelebration({ show, onComplete, celebrationId }: YatzyCelebrationProps) {
   const [visible, setVisible] = useState(false);
   const cel = getCelebration(celebrationId);
-  const confetti = useConfetti(show, cel);
+  const confetti = useConfetti(show && !!cel, cel);
+  const goldRain = useGoldRain(show && !cel);
   // Stash callback in a ref so timer doesn't restart on every parent render.
   const onCompleteRef = useRef(onComplete);
   useEffect(() => { onCompleteRef.current = onComplete; }, [onComplete]);
@@ -109,6 +133,25 @@ export function YatzyCelebration({ show, onComplete, celebrationId }: YatzyCeleb
                 y: { duration: 1.0, ease: [0.2, 0, 0.8, 1] },
               }}
             >{p.emoji}</motion.div>
+          ))}
+
+          {goldRain.map((p) => (
+            <motion.div
+              key={`g${p.id}`}
+              className="absolute"
+              style={{
+                left: `${p.left}%`, top: -20, width: p.round ? p.w : p.w,
+                height: p.round ? p.w : p.h, borderRadius: p.round ? '50%' : 1.5,
+                background: p.fill, boxShadow: '0 0 6px rgba(245,196,81,0.55)',
+              }}
+              initial={{ y: 0, x: 0, rotateY: 0, rotateZ: 0, opacity: 0 }}
+              animate={{
+                y: '105vh', x: [0, p.drift, -p.drift * 0.5, p.drift * 0.3],
+                rotateY: [0, p.spin], rotateZ: [0, p.spin * 0.25],
+                opacity: [0, 1, 1, 0.9, 0],
+              }}
+              transition={{ duration: 1.25, delay: p.delay * 0.5, ease: [0.3, 0.1, 0.6, 1] }}
+            />
           ))}
 
           {cel && (

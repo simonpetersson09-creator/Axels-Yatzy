@@ -56,7 +56,6 @@ import { shouldAskForNotifications, markNotificationsAsked } from '@/lib/notif-a
 import { getPushPermissionState, requestPushPermission } from '@/lib/notifications';
 import OnlineNewsPrompt, { shouldShowOnlineNews, markOnlineNewsSeen } from '@/components/OnlineNewsPrompt';
 import ServerNewsPrompt, { shouldShowServerNews, markServerNewsSeen } from '@/components/ServerNewsPrompt';
-import AndroidNewsPrompt, { shouldShowAndroidNews, markAndroidNewsSeen } from '@/components/AndroidNewsPrompt';
 import { shouldShowDailyStartupAd, markDailyStartupAdShown } from '@/components/DailyAdPrompt';
 
 const onStartScreen = () => window.location.pathname === '/' && document.visibilityState === 'visible';
@@ -239,18 +238,6 @@ export default function HomePage() {
   const closeServerNews = () => {
     markServerNewsSeen();
     setShowServerNews(false);
-  };
-
-  // One-time box: the app is now available on Android (Google Play).
-  const [showAndroidNews, setShowAndroidNews] = useState(false);
-  useEffect(() => {
-    if (!shouldShowAndroidNews(stats.gamesPlayed)) return;
-    const timer = setTimeout(() => setShowAndroidNews(true), 1200);
-    return () => clearTimeout(timer);
-  }, [stats.gamesPlayed]);
-  const closeAndroidNews = () => {
-    markAndroidNewsSeen();
-    setShowAndroidNews(false);
   };
 
   // Ask after five completed matches; postponements wait ten, then twenty more.
@@ -642,7 +629,7 @@ export default function HomePage() {
     return true;
   };
 
-  const homePrompt = getHomePrompt({ server: showServerNews, online: showOnlineNews, android: showAndroidNews, rate: showRatePrompt, notifications: showNotifAsk });
+  const homePrompt = getHomePrompt({ server: showServerNews, online: showOnlineNews, rate: showRatePrompt, notifications: showNotifAsk });
   const rewardWeek = weeklyRewards[0]?.week_start;
   const showWeeklyReward = finishedAway.length === 0 && !homePrompt && !showQuickMatch && !onlineSearch && !waitingEntryOpen && !showAdsConsent && !!rewardWeek;
 
@@ -1102,9 +1089,6 @@ export default function HomePage() {
         {homePrompt === 'server' && <ServerNewsPrompt onClose={closeServerNews} />}
         {homePrompt === 'online' && (
           <OnlineNewsPrompt onPlay={() => closeOnlineNews(true)} onClose={() => closeOnlineNews(false)} />
-        )}
-        {homePrompt === 'android' && (
-          <AndroidNewsPrompt onClose={closeAndroidNews} />
         )}
         {homePrompt === 'rate' && (
           <RateAppPrompt onRate={handleRateNow} onLater={handleRateLater} />

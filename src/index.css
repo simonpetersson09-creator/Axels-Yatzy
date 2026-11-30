@@ -233,6 +233,19 @@
    kvar inom knappens höjd så den inte kan rinna ut. */
 .home-waiting-action { overflow: visible; }
 .home-waiting-action > span { max-height: 100%; overflow: hidden; }
+/* Pricken som visar att någon sitter i väntrummet: röd och blinkande. */
+.home-waiting-dot {
+  background: hsl(var(--destructive));
+  box-shadow: 0 0 5px hsl(var(--destructive) / .8);
+  animation: home-waiting-dot-blink 1.1s ease-in-out infinite;
+}
+@keyframes home-waiting-dot-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-waiting-dot { animation: none; }
+}
 .home-stats-action { width: 100%; }
 @media (max-width: 359px) {
   .home-actions-stack, .home-pending-stack { --home-button-height: 40px; --home-gap: 6px; --home-stack: 288px; --home-button-font: 13px; --home-button-icon: 15px; --home-icon-gap: 6px; }

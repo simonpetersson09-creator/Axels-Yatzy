@@ -801,7 +801,7 @@ export default function HomePage() {
                 <div className="relative min-w-0">
                   <Button asChild variant="waitingRoom" className="home-action home-waiting-action font-display w-full">
                     <motion.button data-play-action="waiting_room" disabled={waitingChecking} onClick={() => waitingSeated ? navigate('/waiting-room') : setWaitingEntryOpen(true)} whileTap={{ scale: 0.97 }} variants={item} transition={{ duration: 0.45, ease: 'easeOut' }} className="relative">
-                      <Users /> <span className="flex flex-col items-start min-w-0"><span>{t('wrTitle')}</span>{(waitingCount > 0 || waitingSeated) && <span className="text-[10px] leading-tight font-medium inline-flex items-center gap-1"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-game-success shrink-0" />{t(waitingCount > 0 ? 'wrSomeoneWaiting' : 'wrSeated')}</span>}</span>
+                      <Users /> <span className="flex flex-col items-start min-w-0"><span>{t('wrTitle')}</span>{(waitingCount > 0 || waitingSeated) && <span className="text-[10px] leading-tight font-medium inline-flex items-center gap-1"><span aria-hidden="true" className="home-waiting-dot h-1.5 w-1.5 rounded-full shrink-0" />{t(waitingCount > 0 ? 'wrSomeoneWaiting' : 'wrSeated')}</span>}</span>
                     </motion.button>
                   </Button>
                 </div>

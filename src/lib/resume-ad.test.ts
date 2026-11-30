@@ -48,9 +48,9 @@ describe('return-away Home lifecycle', () => {
     const startScreen = vi.fn(() => true);
     const show = vi.fn(async (check: () => boolean) => { allowed = check; return false; });
     vi.useFakeTimers();
-    const setup = new Function('isAdMobAvailable', 'shouldShowDailyStartupAd', 'preloadAppOpenAd', 'showAppOpenAd', 'onStartScreen', 'markDailyStartupAdShown', 'trackEvent', 'getPendingPostMatchAd', 'tryPendingPostMatchAd',
+    const setup = new Function('isAdMobAvailable', 'shouldShowDailyStartupAd', 'preloadAppOpenAd', 'showAppOpenAd', 'onStartScreen', 'markDailyStartupAdShown', 'trackEvent', 'getPendingPostMatchAd', 'tryPendingPostMatchAd', 'primeAdConsentAtLaunch',
       `let startupAdChecked = false; const AD_BUTTON_LOCKED = false; ${block}`);
-    const stop = setup(() => true, () => true, vi.fn(), show, startScreen, vi.fn(), vi.fn(), () => null, vi.fn());
+    const stop = setup(() => true, () => true, vi.fn(), show, startScreen, vi.fn(), vi.fn(), () => null, vi.fn(), vi.fn());
     await vi.advanceTimersByTimeAsync(1500); expect(allowed()).toBe(true);
     stop(); startScreen.mockReturnValue(false); expect(allowed()).toBe(false);
     startScreen.mockReturnValue(true); expect(allowed()).toBe(false);

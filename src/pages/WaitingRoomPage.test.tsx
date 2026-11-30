@@ -14,7 +14,11 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: { removeChannel: vi
 } } }));
 import WaitingRoomPage from './WaitingRoomPage';
 const snapshot = () => ({ error: null, server_now: new Date().toISOString(), countdown_at: null, mine: { id: 'seat', session_id: 'me', player_name: 'Me', seat: 2, present: true, ready: false, game_id: null }, players: [] });
-beforeEach(() => { vi.useFakeTimers(); m.action.mockReset(); m.navigate.mockReset(); });
+beforeEach(() => {
+  vi.useFakeTimers(); m.action.mockReset(); m.navigate.mockReset();
+  HTMLDialogElement.prototype.showModal = function () { this.setAttribute('open', ''); };
+  HTMLDialogElement.prototype.close = function () { this.removeAttribute('open'); };
+});
 afterEach(() => { vi.clearAllTimers(); vi.useRealTimers(); });
 it('retry repeats failed initial join and obtains a seat', async () => {
   m.action.mockRejectedValueOnce(new Error('offline')).mockResolvedValue(snapshot());
@@ -59,4 +63,21 @@ it('reads at the countdown deadline rather than every second and keeps the heart
   expect(m.navigate).toHaveBeenCalledWith('/multiplayer-game?gameId=server-game', { replace: true });
   await act(async () => { await vi.advanceTimersByTimeAsync(1900); });
   expect(m.action.mock.calls.filter(c => c[0] === 'heartbeat')).toHaveLength(1);
+});it('back arrow and leave button ask the same question, and staying keeps the seat', async () => {
+  m.action.mockResolvedValue(snapshot());
+  render(<WaitingRoomPage />); await act(async () => {});
+  fireEvent.click(screen.getByText('wrLeave'));
+  await act(async () => {});
+  expect(screen.getByText('wrExitQuestion')).toBeInTheDocument();
+  expect(screen.queryByText('wrLeaveQuestion')).not.toBeInTheDocument();
+  fireEvent.click(screen.getByText('wrKeepSeat'));
+  await act(async () => {});
+  expect(m.navigate).not.toHaveBeenCalled();
+  expect(m.action.mock.calls.map(c => c[0])).not.toContain('leave');
+  fireEvent.click(screen.getByLabelText('back'));
+  await act(async () => {});
+  expect(screen.getByText('wrExitQuestion')).toBeInTheDocument();
+  fireEvent.click(screen.getByText('wrKeepSeat'));
+  await act(async () => {});
+  expect(m.navigate).toHaveBeenCalledWith('/');
 });

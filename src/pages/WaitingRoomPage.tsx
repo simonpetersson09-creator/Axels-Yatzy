@@ -237,8 +237,10 @@ export default function WaitingRoomPage() {
           <Button size="icon" className="h-12 w-12 rounded-full shrink-0" aria-label={t('quickMessages')} title={t('quickMessages')} disabled={!chat.connected || connectionLost || countdown !== null} onClick={() => setChatOpen(true)}><MessageCircle /></Button>
           </div>
           {mine.recall_until && <div className="flex items-center justify-center gap-2 text-sm text-primary tabular-nums"><Clock className="w-4 h-4" />{t('wrReadyLeft', { time: remainingTime(mine.recall_until, clock) })}</div>}
-          <div className="flex justify-center">
+          {/* Spacer mirrors the chat button, so the leave button lines up with the ready button. */}
+          <div className="flex items-center justify-center gap-3">
             <Button variant="destructive" className="waiting-leave-button font-display font-bold text-lg whitespace-normal" disabled={busy} onClick={() => { setExitFrom('leave'); setExitOpen(true); }}><LogOut />{t('wrLeave')}</Button>
+            <span className="h-12 w-12 shrink-0" aria-hidden="true" />
           </div>
           <p className="text-[11px] leading-relaxed text-muted-foreground text-center flex items-start justify-center gap-1.5 max-w-72 mx-auto"><Bell className="w-3 h-3 shrink-0 mt-0.5" />{t('wrNotifyHint')}</p>
         </> : <Button className="w-full min-h-12 whitespace-normal" disabled={busy || !snapshot} onClick={() => { seatRef.current = null; void command('join'); }}><Plus />{t('wrJoin')}</Button>}

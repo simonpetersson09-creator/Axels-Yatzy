@@ -45,7 +45,7 @@ const GOLD_RAIN = [
   'linear-gradient(135deg, #FFFFFF, #F3E5C0 55%, #D9B870)',
 ];
 const STAR = 'polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%)';
-const RAIN_MS = 3200;
+const RAIN_MS = 4800;
 function useGoldRain(show: boolean) {
   return useMemo(() => {
     if (!show) return [];
@@ -60,8 +60,8 @@ function useGoldRain(show: boolean) {
         tilt: (Math.random() - 0.5) * 120,
         fill: GOLD_RAIN[i % GOLD_RAIN.length],
         w, h: kind === 'leaf' ? w * (1.6 + Math.random() * 0.5) : w,
-        delay: Math.random() * 0.9,
-        dur: 2.0 + Math.random() * 0.4,
+        delay: Math.random() * 1.1,
+        dur: 2.9 + Math.random() * 0.5,
       };
     });
   }, [show]);
@@ -92,7 +92,7 @@ export function YatzyCelebration({ show, onComplete, celebrationId }: YatzyCeleb
       const timer = setTimeout(() => {
         setVisible(false);
         onCompleteRef.current?.();
-      }, 1300);
+      }, cel ? 1300 : 2600);
       return () => clearTimeout(timer);
     }
   }, [show]);
@@ -139,7 +139,7 @@ export function YatzyCelebration({ show, onComplete, celebrationId }: YatzyCeleb
           className="fixed inset-0 z-[100] pointer-events-none flex items-center justify-center"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          exit={{ opacity: 0, transition: { duration: cel ? 0.3 : 0.9, ease: 'easeOut' } }}
           transition={{ duration: 0.3 }}
         >
           {/* Backdrop glow */}
@@ -197,7 +197,7 @@ export function YatzyCelebration({ show, onComplete, celebrationId }: YatzyCeleb
             className="relative flex flex-col items-center gap-2"
             initial={{ scale: 0, rotate: -10 }}
             animate={{ scale: [0, 1.3, 1], rotate: [-10, 3, 0] }}
-            exit={{ scale: 0, opacity: 0 }}
+            exit={cel ? { scale: 0, opacity: 0 } : { opacity: 0, scale: 1.04, transition: { duration: 0.9, ease: 'easeOut' } }}
             transition={{ duration: 0.2, ease: [0.34, 1.56, 0.64, 1] }}
           >
             <span

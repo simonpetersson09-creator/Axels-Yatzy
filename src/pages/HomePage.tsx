@@ -44,7 +44,7 @@ import { getLanguage, setLanguage, LANGUAGES, subscribeProfileChanges, type Lang
 import { preloadInterstitial, showPostMatchInterstitial } from '@/lib/admob';
 import { getPendingPostMatchAd, notePendingPostMatchAttempt, settlePostMatchAd } from '@/lib/pending-post-match-ad';
 import FinishedWhileAwayNotice, { isFinishedNoticeOpen } from '@/components/FinishedWhileAwayNotice';
-import { isAdMobAvailable, preloadRewarded, subscribeRewardedState, getRewardedState, showAppOpenAd, preloadAppOpenAd, trackAdOpportunity } from '@/lib/admob';
+import { isAdMobAvailable, preloadRewarded, subscribeRewardedState, getRewardedState, showAppOpenAd, preloadAppOpenAd, trackAdOpportunity, primeAdConsentAtLaunch } from '@/lib/admob';
 import { optionalAdPair } from '@/lib/rewarded-pair';
 import { OptionalAdsDialog } from '@/components/OptionalAdsDialog';
 import { QuickMatchSearch } from '@/components/multiplayer/QuickMatchSearch';
@@ -286,6 +286,7 @@ export default function HomePage() {
   // Startup ad: on every cold start (iOS app only). Not on return from background.
   useEffect(() => {
     if (startupAdChecked) return;
+    if (!AD_BUTTON_LOCKED) primeAdConsentAtLaunch();
     if (AD_BUTTON_LOCKED || !isAdMobAvailable()) return;
     if (getPendingPostMatchAd()) {
       startupAdChecked = true;

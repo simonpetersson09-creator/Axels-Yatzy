@@ -16,6 +16,9 @@ export function registerLaunch(): void {
   dueThisLaunch = opens % PROMO_EVERY === 0 && num(SHOWN_KEY) < PROMO_MAX;
 }
 
+/** Number of cold starts on this device, including the current one. */
+export function getLaunchCount(): number { return num(OPENS_KEY); }
+
 /** True once per due launch; records the showing. */
 export function takeShopPromo(): boolean {
   if (!dueThisLaunch) return false;

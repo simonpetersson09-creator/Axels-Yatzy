@@ -8,6 +8,7 @@
 import { Capacitor } from '@capacitor/core';
 import { readAdConsentChoices, type AdConsentChoices } from './ad-consent';
 import { getRankedGames } from './local-stats';
+import { adsAllowedThisLaunch } from './ad-launch-gate';
 import { trackEvent } from './analytics';
 import { recordAppOpenDiagnostic } from './app-open-diagnostics';
 import { setAppOpenPresentationPending } from './app-open-presentation';
@@ -487,6 +488,12 @@ export function ensureTrackingAuthorization(mod: AdMobModule): Promise<void> {
   return trackingAsked;
 }
 
+/** Start 2+: show UMP consent and then ATT at app open, never blocking. */
+export function primeAdConsentAtLaunch(): void {
+  if (!adsAllowedThisLaunch() || !isAdMobAvailable()) return;
+  void ensureInitialized().catch(() => {});
+}
+
 async function ensureInitialized(): Promise<AdMobModule> {
   const generation = adGeneration;
   if (!adAllowed(generation)) throw new Error('privacy_transition');
@@ -503,6 +510,8 @@ async function ensureInitialized(): Promise<AdMobModule> {
 }
 
 async function initializeAds(generation: number): Promise<AdMobModule> {
+  // Första appstarten: inga samtyckes-/ATT-rutor och inga annonser; de kommer vid start 2.
+  if (!adsAllowedThisLaunch()) throw new Error('first_launch');
   const mod = await loadModule();
   // Samtycke först: inga annonser begärs innan spelaren svarat i EU.
   attachLoadDiagnostics(mod);

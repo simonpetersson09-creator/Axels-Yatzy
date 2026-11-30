@@ -42,7 +42,50 @@ const rows = {
   te: ['కూర్చుని వేచి ఉండాలనుకుంటున్నారా?', 'మీ సీటు ఉంచుకోవాలా లేదా వేచి ఉండే గది వదిలివెళ్లాలా?', 'సీటు ఉంచుకోండి', 'మీకు సీటు ఉంది', 'వేచి ఉండే గదిని వదిలి వెళ్లాలా?', 'అవును, వేచి ఉండే గదిని వదిలేయండి', "మీరు ప్రారంభ స్క్రీన్‌కు వెళ్తారు, కానీ ఎవరైనా చేరినప్పుడు ఇక్కడికి తిరిగి వస్తారు."],
 } satisfies Record<string, [string, string, string, string, string, string, string]>;
 
+const waitingCopy = {
+  "sv": "Någon väntar",
+  "en": "Someone is waiting",
+  "no": "Noen venter",
+  "da": "Nogen venter",
+  "fi": "Joku odottaa",
+  "es": "Alguien espera",
+  "fr": "Quelqu’un attend",
+  "it": "Qualcuno aspetta",
+  "de": "Jemand wartet",
+  "nl": "Iemand wacht",
+  "ca": "Algú espera",
+  "ro": "Cineva așteaptă",
+  "tr": "Biri bekliyor",
+  "pl": "Ktoś czeka",
+  "cs": "Někdo čeká",
+  "sk": "Niekto čaká",
+  "sl": "Nekdo čaka",
+  "hr": "Netko čeka",
+  "hu": "Valaki vár",
+  "pt": "Alguém espera",
+  "pt-BR": "Alguém está esperando",
+  "id": "Ada yang menunggu",
+  "ms": "Ada yang menunggu",
+  "vi": "Có người đang chờ",
+  "el": "Κάποιος περιμένει",
+  "ru": "Кто-то ждёт",
+  "uk": "Хтось чекає",
+  "ja": "誰かが待っています",
+  "ko": "누군가 기다리고 있어요",
+  "th": "มีคนกำลังรอ",
+  "hi": "कोई इंतज़ार कर रहा है",
+  "bn": "কেউ অপেক্ষা করছে",
+  "gu": "કોઈ રાહ જોઈ રહ્યું છે",
+  "kn": "ಯಾರೋ ಕಾಯುತ್ತಿದ್ದಾರೆ",
+  "ml": "ആരോ കാത്തിരിക്കുന്നു",
+  "mr": "कोणीतरी वाट पाहत आहे",
+  "or": "କେହି ଅପେକ୍ଷା କରୁଛନ୍ତି",
+  "pa": "ਕੋਈ ਉਡੀਕ ਕਰ ਰਿਹਾ ਹੈ",
+  "ta": "யாரோ காத்திருக்கிறார்கள்",
+  "te": "ఎవరో వేచి ఉన్నారు"
+} satisfies Record<keyof typeof rows, string>;
+
 export function getWaitingRoomNavigationCopy(lang: string) {
   const row = rows[lang as keyof typeof rows] ?? rows.en;
-  return { wrEnterQuestion: row[0], wrExitQuestion: row[1], wrKeepSeat: row[2], wrSeated: row[3], wrLeaveQuestion: row[4], wrLeaveConfirm: row[5], wrKeepSeatHint: row[6] };
+  return { wrEnterQuestion: row[0], wrExitQuestion: row[1], wrKeepSeat: row[2], wrSeated: row[3], wrLeaveQuestion: row[4], wrLeaveConfirm: row[5], wrKeepSeatHint: row[6], wrSomeoneWaiting: waitingCopy[lang as keyof typeof waitingCopy] ?? waitingCopy.en };
 }

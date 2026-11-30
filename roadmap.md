@@ -1,5 +1,8 @@
 # Roadmap – Snabbspel online
 
+## Väntrummet: någon väntar – 30 november
+- [x] Antalsmärket ersatt med grön prick och ”Någon väntar” under Spelväntrum på alla 40 språk. Egen väntplats visas som tidigare när ingen annan väntar. Sju tester godkända; telefon och dator kontrollerade utan sidfel, bygge OK.
+
 ## Väntrummet: förklaring och översättningar – 30 november
 - [x] Förklaringen visas i båda rutorna; alla 40 språkrader granskade och stav-/formuleringsfel rättade. Knappfunktionerna oförändrade. 11 riktade tester godkända och båda rutorna kontrollerade i telefonvyn; inga sidfel, bygge OK.
 

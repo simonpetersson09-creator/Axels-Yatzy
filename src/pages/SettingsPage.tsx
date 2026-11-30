@@ -9,7 +9,7 @@ import { useGoldStatus, ownProfile, goldDaysLeft, isGoldActive, setPreferWhiteDi
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, User, Camera, Trash2, Check, Bell, BellRing, Globe, BarChart3, ChevronRight } from 'lucide-react';
+import { ArrowLeft, User, Camera, Trash2, Check, Bell, BellRing, Globe, BarChart3, ChevronRight, BookOpen } from 'lucide-react';
 import {
   getProfileName, setProfileName,
   getProfileAvatar, setProfileAvatar,
@@ -21,6 +21,7 @@ import {
 import { countryToFlag, countryName, syncCountryRank } from '@/lib/country-rank';
 import { resetLocalStats, getLocalStats, saveLocalStats, type LocalStats } from '@/lib/local-stats';
 import { t } from '@/lib/i18n';
+import { getGuideCopy } from '@/lib/guide-copy';
 import { getAnonNumber, reservePlayerName } from '@/lib/session';
 import { trackEvent } from '@/lib/analytics';
 import { getAdConsentChoices, isAdPrivacyOptionsRequired, showAdPrivacyOptions } from '@/lib/admob';
@@ -352,6 +353,15 @@ export default function SettingsPage() {
             >
               <BarChart3 className="w-4 h-4 text-primary" />
               <span className="flex-1 text-sm font-medium text-foreground">{t('statsPage')}</span>
+              <ChevronRight className="w-4 h-4 text-muted-foreground" />
+            </motion.button>
+            <motion.button
+              onClick={() => navigate('/guide')}
+              className="w-full min-h-11 px-3 py-2.5 flex items-center gap-3 text-left active:bg-secondary/60 transition-colors"
+              whileTap={{ scale: 0.985 }}
+            >
+              <BookOpen className="w-4 h-4 text-primary" />
+              <span className="flex-1 text-sm font-medium text-foreground">{getGuideCopy(lang).button}</span>
               <ChevronRight className="w-4 h-4 text-muted-foreground" />
             </motion.button>
           </Card>

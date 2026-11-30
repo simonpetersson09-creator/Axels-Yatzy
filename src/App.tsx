@@ -11,6 +11,7 @@ import GamePage from "./pages/GamePage";
 import ResultsPage from "./pages/ResultsPage";
 import SettingsPage from "./pages/SettingsPage";
 import StatsPage from "./pages/StatsPage";
+import GuidePage from "./pages/GuidePage";
 import WebOnlyAppPage from "./pages/WebOnlyAppPage";
 import MultiplayerLobbyPage from "./pages/MultiplayerLobbyPage";
 import MultiplayerGamePage from "./pages/MultiplayerGamePage";
@@ -98,6 +99,7 @@ const App = () => (
           <Route path="/results" element={<ResultsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/stats" element={<StatsPage />} />
+          <Route path="/guide" element={<GuidePage />} />
           <Route element={<MultiplayerProvider />}>
             <Route path="/multiplayer" element={<MultiplayerLobbyPage />} />
             <Route path="/multiplayer-game" element={<AppOpenGameGate><MultiplayerGamePage /></AppOpenGameGate>} />

@@ -44,9 +44,9 @@ export function QuickMatchChoices({ onOnline, onComputer, onClose }: Props) {
           <Globe /> <span className="min-w-0 break-words">{copy.online}</span>
         </Button>
       </div>
-      <div className="flex items-center">
+      <div className="flex items-center justify-between gap-2">
         <p className="quick-match-label min-w-0 break-words text-foreground font-display">{t('selectPlayerCount')}</p>
-        <div className="mx-auto grid shrink-0 grid-cols-3 gap-1" role="group" aria-label={t('selectPlayerCount')}>
+        <div className="grid shrink-0 grid-cols-3 gap-1" role="group" aria-label={t('selectPlayerCount')}>
           {[2, 3, 4].map(count => (
             <Button key={count} variant={players === count ? 'quickSelected' : 'quickChoice'}
               aria-pressed={players === count} onClick={() => setPlayers(count)}

@@ -17,8 +17,7 @@ import { ForfeitButton } from '@/components/game/ForfeitButton';
 import { YatzyCelebration } from '@/components/game/YatzyCelebration';
 import { AvatarFrame } from '@/components/AvatarFrame';
 import { getFrame } from '@/lib/cosmetics';
-import { CombinationCelebration } from '@/components/game/CombinationCelebration';
-import { useCombinationCelebration } from '@/hooks/useCombinationCelebration';
+import { useYatzyCelebration } from '@/hooks/useYatzyCelebration';
 import { getTotalScore } from '@/lib/yatzy-scoring';
 import { CATEGORIES } from '@/types/yatzy';
 
@@ -191,7 +190,7 @@ export default function MultiplayerGamePage() {
   useEffect(() => subscribeProfileChanges(() => setAvatarUrl(getProfileAvatar())), []);
 
   const [showYatzyCelebration, setShowYatzyCelebration] = useState(false);
-  const { activeCelebration, yatzyTrigger } = useCombinationCelebration(gameState);
+  const { yatzyTrigger } = useYatzyCelebration(gameState);
   useEffect(() => {
     if (yatzyTrigger > 0) setShowYatzyCelebration(true);
   }, [yatzyTrigger]);
@@ -423,7 +422,7 @@ export default function MultiplayerGamePage() {
     }
   }, [gameState?.currentPlayerIndex, status, myPlayerIndex]);
 
-  // YatzyCelebration is now triggered on dice land via useCombinationCelebration
+  // YatzyCelebration is now triggered on dice land via useYatzyCelebration
   // for both the local player and opponents (everyone sees the same dice state).
 
   // Safety net: if every category is filled but the server status never flips
@@ -794,7 +793,6 @@ export default function MultiplayerGamePage() {
                   </div>
                 </div>
               )}
-              <CombinationCelebration type={activeCelebration} />
             </div>
           </div>
 

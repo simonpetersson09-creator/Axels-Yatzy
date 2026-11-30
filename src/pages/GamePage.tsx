@@ -24,8 +24,7 @@ import { aiDecideLocks, aiPickCategory, getRandomAiNames } from '@/lib/yatzy-ai'
 import { resolveLocalLineup, isRankedLocalMatch } from '@/lib/local-lineup';
 import { getProfileAvatar, subscribeProfileChanges } from '@/lib/profile';
 import { GameOverOverlay } from '@/components/game/GameOverOverlay';
-import { CombinationCelebration } from '@/components/game/CombinationCelebration';
-import { useCombinationCelebration } from '@/hooks/useCombinationCelebration';
+import { useYatzyCelebration } from '@/hooks/useYatzyCelebration';
 import { motion } from 'framer-motion';
 import { useTranslation } from '@/lib/i18n';
 import { trackEvent } from '@/lib/analytics';
@@ -356,7 +355,7 @@ export default function GamePage() {
 
   const shop = useShop();
   const [showYatzyCelebration, setShowYatzyCelebration] = useState(false);
-  const { activeCelebration, yatzyTrigger } = useCombinationCelebration(gameState);
+  const { yatzyTrigger } = useYatzyCelebration(gameState);
   useEffect(() => {
     if (yatzyTrigger > 0) setShowYatzyCelebration(true);
   }, [yatzyTrigger]);
@@ -528,7 +527,6 @@ export default function GamePage() {
                 aiChosenPlayerIndex={isCurrentAi && aiChosenCategory ? gameState.currentPlayerIndex : gameState.lastComputerMove?.playerIndex}
                 selectionDisabled={isCurrentAi}
               />
-              <CombinationCelebration type={activeCelebration} />
             </div>
           </div>
 

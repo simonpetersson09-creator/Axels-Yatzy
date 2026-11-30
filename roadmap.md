@@ -1,5 +1,9 @@
 # Roadmap – Snabbspel online
 
+## Bubblor i matchen – 30 november
+- [x] Ta bort bubblorna med kombinationsnamn ("kåk", "fyrtal", "tretal", "liten/stor stege") som dök upp i mitten av spelvyn, både mot datorn och online. Poängkortets radnamn, siffror, spelregler och övriga effekter lämnas orörda; Yatzy-firandet (konfetti + ljud) är det enda som återstår i mitten.
+- [x] 21 riktade tester godkända (5 nya bubblotester samt 16 poängkortstester); verklig datormatch spelad på telefonproportion utan att någon bubbla dök upp och utan sidfel. Full testsvit 1 213 godkända, 7 fallande (adminprestanda tog 60 s tidsgräns, påminnelsernas notistabell nejas i testmiljön) – båda miljöhopp som inte rör spelvyn; bygge OK. Fysisk telefon kräver nästa appversion.
+
 ## Knappnamn i Snabbspel – 29 november
 - [x] Dator / Online i stället för Mot datorn / Online, kortast och lika långa med ikonerna kvar; samma korta form i alla 40 språk, startknappens text oförändrad.
 

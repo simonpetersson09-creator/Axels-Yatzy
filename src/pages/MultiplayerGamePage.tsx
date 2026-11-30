@@ -104,8 +104,8 @@ export default function MultiplayerGamePage() {
   const [showWait, setShowWait] = useState(false);
   useEffect(() => {
     if (!waitingServer) { setSlowServer(false); setShowWait(false); return; }
-    // Short delay so quick confirmations never flash a spinner.
-    const t1 = setTimeout(() => setShowWait(true), 500);
+    // Spinner appears only after 3 s, together with the slow-connection text.
+    const t1 = setTimeout(() => setShowWait(true), 3000);
     const t2 = setTimeout(() => setSlowServer(true), 3000);
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, [waitingServer]);

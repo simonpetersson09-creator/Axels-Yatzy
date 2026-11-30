@@ -70,6 +70,8 @@ it('reads at the countdown deadline rather than every second and keeps the heart
   await act(async () => {});
   expect(screen.getByText('wrExitQuestion')).toBeInTheDocument();
   expect(screen.queryByText('wrLeaveQuestion')).not.toBeInTheDocument();
+  // The red leave button keeps you in the room, so the "you go to the start page" hint must not show.
+  expect(screen.queryByText('wrKeepSeatHint')).not.toBeInTheDocument();
   fireEvent.click(screen.getByText('wrKeepSeat'));
   await act(async () => {});
   expect(m.navigate).not.toHaveBeenCalled();
@@ -77,6 +79,8 @@ it('reads at the countdown deadline rather than every second and keeps the heart
   fireEvent.click(screen.getByLabelText('back'));
   await act(async () => {});
   expect(screen.getByText('wrExitQuestion')).toBeInTheDocument();
+  // From the back arrow the stay option sends you to the start page, so the hint must explain that.
+  expect(screen.getByText('wrKeepSeatHint')).toBeInTheDocument();
   fireEvent.click(screen.getByText('wrKeepSeat'));
   await act(async () => {});
   expect(m.navigate).toHaveBeenCalledWith('/');

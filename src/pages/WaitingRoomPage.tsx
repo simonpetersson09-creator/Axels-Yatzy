@@ -194,7 +194,7 @@ export default function WaitingRoomPage() {
 
   return <main className="waiting-room-screen">
     <WaitingRoomWelcomeDialog open={welcomeOpen} onClose={() => setWelcomeOpen(false)} />
-    <WaitingRoomChoiceDialog open={exitOpen} mode="exit" busy={busy}
+    <WaitingRoomChoiceDialog open={exitOpen} mode="exit" busy={busy} keepHint={exitFrom === 'back'}
       onClose={() => setExitOpen(false)} onSecondary={() => void command('leave')}
       onConfirm={() => { if (exitFrom === 'back' && !mutation.current) navigate('/'); else setExitOpen(false); }} />
     <div className="waiting-room-content">

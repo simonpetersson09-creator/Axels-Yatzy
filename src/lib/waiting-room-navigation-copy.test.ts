@@ -12,7 +12,8 @@ describe('getWaitingRoomNavigationCopy', () => {
     expect(getWaitingRoomNavigationCopy('sv')).toMatchObject({
       wrLeaveQuestion: 'Vill du lämna väntrummet?',
       wrLeaveConfirm: 'Ja, lämna väntrummet',
-      wrKeepSeat: 'Sitta kvar',
+      wrKeepSeat: 'Behåll min plats',
+      wrKeepSeatHint: 'Du går till startsidan men kommer tillbaka hit när någon ansluter.',
     });
   });
 
@@ -31,6 +32,9 @@ describe('getWaitingRoomNavigationCopy', () => {
       // The leave dialog must not reuse the entry question or end up without a stay option.
       expect(copy.wrLeaveQuestion, lang).not.toBe(copy.wrEnterQuestion);
       expect(copy.wrKeepSeat.length, lang).toBeGreaterThan(0);
+      // The stay option must always say where you end up, in every language.
+      expect(copy.wrKeepSeatHint.length, lang).toBeGreaterThan(0);
+      expect(copy.wrKeepSeatHint, lang).not.toBe(copy.wrExitQuestion);
     }
   });
 });

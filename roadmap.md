@@ -770,3 +770,6 @@
 ## Datorns beslut – 26 november
 - [x] Beräkna sista kastet exakt, tillåt delade fyrtal och väg kåk mot säker bonus.
 - [x] 65 tester godkända, inklusive 50 fullständiga datormatcher; samma 100 simuleringsfrön gav snitt 240,78 mot 227,49 och bonus 78 mot 58. Inga suboptimala sista kast med en ruta kvar; alla 12 gamla felval och båda bonusfallen återprovade. Synligt bonusval sparat och visat på spelbrickan utan spelarstatistik.
+
+## Google Play-notis bort – 30 november
+- [x] Rutan "Nu finns Mr.B. Yatzy för Android" borttagen från startsidan; övriga rutor (Snabbspel online, tärningsbutiken, betygsätt, notisfrågan) och butikslänkarna är orörda.

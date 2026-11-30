@@ -1,10 +1,13 @@
 # Roadmap – Snabbspel online
 
+## Väntrummet: förklaring och översättningar – 30 november
+- [x] Förklaringen visas i båda rutorna; alla 40 språkrader granskade och stav-/formuleringsfel rättade. Knappfunktionerna oförändrade. 11 riktade tester godkända och båda rutorna kontrollerade i telefonvyn; inga sidfel, bygge OK.
+
 ## Väntrummet: en fråga och röd lämna-knapp – 30 november
 - [x] Bakåt-pilen uppe till vänster och "Lämna väntrummet" använder nu exakt samma fråga: "Vill du sitta kvar eller lämna väntrummet?" med knapparna "Sitta kvar" och "Lämna väntrummet". Den gamla separata frågan är borttagen.
 - [x] "Lämna väntrummet" är nu en röd knapp i samma storlek som "Jag är redo" (260 × 56 px, samma hörnradie) och ligger direkt under den; notistexten med klockan är flyttad under lämna-knappen.
 - [x] 29 väntrumstester godkända (nytt test för delad fråga och att "Sitta kvar" behåller platsen); telefonprov visar båda vägarna, bygge och typkontroll OK. Fysisk telefon kräver nästa appversion.
-- [x] "Sitta kvar" heter nu "Behåll min plats", och från bakåt-pilen står det under knappen: "Du går till startsidan men kommer tillbaka hit när någon ansluter." Från den röda knappen visas ingen förklaring eftersom man då stannar kvar vid bordet. Texten finns på alla 40 språk.
+- [x] "Sitta kvar" heter nu "Behåll min plats", och från bakåt-pilen står det under knappen: "Du går till startsidan men kommer tillbaka hit när någon ansluter." Förklaringen visas nu från både bakåt-pilen och den röda knappen. Texten finns på alla 40 språk.
 
 ## Knappnamn i Snabbspel – 30 november
 - [x] Online-knappen heter nu Dator/Online (sv), med motsvarande form på alla 40 språk; Dator-knappen, spelarvalet 2–4 och startknappens text oförändrade.

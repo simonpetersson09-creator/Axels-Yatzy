@@ -70,8 +70,6 @@ it('reads at the countdown deadline rather than every second and keeps the heart
   await act(async () => {});
   expect(screen.getByText('wrExitQuestion')).toBeInTheDocument();
   expect(screen.queryByText('wrLeaveQuestion')).not.toBeInTheDocument();
-  // The red leave button keeps you in the room, so the "you go to the start page" hint must not show.
-  expect(screen.queryByText('wrKeepSeatHint')).not.toBeInTheDocument();
   fireEvent.click(screen.getByText('wrKeepSeat'));
   await act(async () => {});
   expect(m.navigate).not.toHaveBeenCalled();

@@ -4,8 +4,8 @@ import { Button } from '@/components/ui/button';
 import { useTranslation } from '@/lib/i18n';
 import { useBackHandler } from '@/lib/back-handler';
 
-export function WaitingRoomChoiceDialog({ open, mode, busy = false, keepHint = false, onClose, onConfirm, onSecondary }: {
-  open: boolean; mode: 'enter' | 'exit'; busy?: boolean; keepHint?: boolean;
+export function WaitingRoomChoiceDialog({ open, mode, busy = false, onClose, onConfirm, onSecondary }: {
+  open: boolean; mode: 'enter' | 'exit'; busy?: boolean;
   onClose: () => void; onConfirm: () => void; onSecondary: () => void;
 }) {
   const { t } = useTranslation();
@@ -26,6 +26,6 @@ export function WaitingRoomChoiceDialog({ open, mode, busy = false, keepHint = f
       <Button className="h-auto min-h-11 whitespace-normal" disabled={busy} onClick={onConfirm}>{t(mode === 'enter' ? 'wrJoin' : 'wrKeepSeat')}</Button>
       <Button variant="secondary" className="h-auto min-h-11 whitespace-normal" disabled={busy} onClick={onSecondary}>{t(mode === 'enter' ? 'cancel' : 'wrLeave')}</Button>
     </div>
-    {keepHint && <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{t('wrKeepSeatHint')}</p>}
+    {mode === 'exit' && <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{t('wrKeepSeatHint')}</p>}
   </dialog>, document.body);
 }

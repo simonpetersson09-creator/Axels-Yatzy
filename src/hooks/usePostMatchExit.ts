@@ -29,6 +29,11 @@ export function usePostMatchExit(matchKey: string, completed: boolean, onHome: (
     busy.current = true;
     setLeaving(true);
     log('clicked');
+    // An accepted rematch can open the new match while the ad is showing;
+    // the exit must then not pull the player back to Home or replay.
+    const startPath = typeof window !== 'undefined' ? window.location.pathname + window.location.search : '';
+    const movedOn = () => typeof window !== 'undefined' && window.location.pathname.startsWith('/multiplayer-game')
+      && window.location.pathname + window.location.search !== startPath;
     try {
       if (completed && !attemptedMatches.has(matchKey)) {
         attemptedMatches.add(matchKey);
@@ -38,7 +43,10 @@ export function usePostMatchExit(matchKey: string, completed: boolean, onHome: (
         log(result);
       } else log(completed ? 'already_attempted' : 'unfinished');
     } catch { log('failed'); /* An ad failure must never prevent continuing. */ }
-    finally { log('continued'); (onContinue ?? onHome)(); }
+    finally {
+      if (movedOn()) log('navigated_elsewhere');
+      else { log('continued'); (onContinue ?? onHome)(); }
+    }
   }, [completed, matchKey, onHome]);
 
   return { leaving, leave };

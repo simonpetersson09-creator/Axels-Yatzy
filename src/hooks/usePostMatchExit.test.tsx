@@ -29,6 +29,16 @@ describe('completed-match home exit', () => {
     expect(ads.show).toHaveBeenCalledOnce();
   });
 
+  it('stays in an accepted rematch that opened while the ad was showing', async () => {
+    window.history.replaceState(null, '', '/results');
+    ads.show.mockImplementation(async () => { window.history.pushState(null, '', '/multiplayer-game?gameId=new'); return 'shown'; });
+    const home = vi.fn();
+    const { result } = renderHook(() => usePostMatchExit('online:rematch', true, home));
+    await act(async () => { await result.current.leave(); });
+    expect(home).not.toHaveBeenCalled();
+    window.history.replaceState(null, '', '/');
+  });
+
   it('forfeit/unfinished result goes home without preloading or showing', async () => {
     const home = vi.fn();
     const { result } = renderHook(() => usePostMatchExit('forfeit', false, home));

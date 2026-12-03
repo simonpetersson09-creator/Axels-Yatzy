@@ -225,6 +225,9 @@ export function useMultiplayerGame() {
   const rollingGuardRef = useRef(false);
   const rollConfirmedRef = useRef(true);
   const failedRollReconcileRef = useRef<string | null>(null);
+  // The recovery deadline is only a UI observation. Keep the real requests so
+  // an unchanged read cannot release Kasta while their mutation is still live.
+  const liveRollRequestsRef = useRef(new Map<string, { gameId: string; request: Promise<unknown> }>());
   const [rollPending, setRollPending] = useState(false);
   const forfeitingRef = useRef(false);
   const [forfeiting, setForfeiting] = useState(false);
@@ -427,6 +430,13 @@ export function useMultiplayerGame() {
       startRemoteRolling(part);
     }
   }, [applyRemoteResult, startRemoteRolling]);
+
+  const hasLiveRollRequest = useCallback((gameId: string) => {
+    for (const live of liveRollRequestsRef.current.values()) {
+      if (live.gameId === gameId) return true;
+    }
+    return false;
+  }, []);
 
   const waitForPendingLocks = useCallback(async () => {
     // Snapshot the pending promises ONCE on entry. If we re-read the live ref
@@ -764,12 +774,19 @@ export function useMultiplayerGame() {
 
     });
     if (reconcilingFailedRoll) {
-      failedRollReconcileRef.current = null;
       pendingRollUpdateRef.current = null;
-      rollConfirmedRef.current = true;
-      if (mountedRef.current) setRollPending(false);
+      // An unchanged server row does not prove that a still-live request was
+      // never applied. Keep every action blocked until that request settles;
+      // its settlement below performs the final authoritative reconciliation.
+      if (!hasLiveRollRequest(gameId)) {
+        failedRollReconcileRef.current = null;
+        rollConfirmedRef.current = true;
+        if (mountedRef.current) setRollPending(false);
+      } else if (mountedRef.current) {
+        setRollPending(true);
+      }
     }
-  }, [startRemoteRolling, applyRemoteResult, receiveRemoteResult, getPendingLockForTurn]);
+  }, [startRemoteRolling, applyRemoteResult, receiveRemoteResult, getPendingLockForTurn, hasLiveRollRequest]);
 
   // Keep ref in sync so debouncedRefresh always calls latest version
   useEffect(() => {
@@ -1330,13 +1347,27 @@ export function useMultiplayerGame() {
           // The recovery loop owns the final deadline; finish() accepts exactly
           // one winner (RPC or read), and the animation generation below guards
           // match changes. A late success must end the wait immediately.
-          directRpc('client_roll', 'roll-dice', {
+          const request = directRpc('client_roll', 'roll-dice', {
             p_game_id: gid, p_session_id: sessionId, p_locked: optimisticLocked,
             // Every send (original and resend) names the roll count it was made
             // for, so whichever reaches the server second is rejected under the
             // row lock — even when the resend overtakes the original.
             p_expected_rolls_left: expect.rollsLeft + 1,
-          }, { game_id: gid, session_id: sessionId, server_rolls: true, locked_dice: optimisticLocked }, { attemptId: rollAttemptId, timeoutAfterMs: NETWORK_TIMEOUT_MS }).then(
+          }, { game_id: gid, session_id: sessionId, server_rolls: true, locked_dice: optimisticLocked }, { attemptId: rollAttemptId, timeoutAfterMs: NETWORK_TIMEOUT_MS });
+          liveRollRequestsRef.current.set(rollAttemptId, { gameId: gid, request });
+          void request.then(() => undefined, () => undefined).finally(() => {
+            const live = liveRollRequestsRef.current.get(rollAttemptId);
+            if (live?.request !== request) return;
+            liveRollRequestsRef.current.delete(rollAttemptId);
+            // After the recovery deadline the normal result path is closed.
+            // Reconcile this late terminal answer instead of dropping it; the
+            // read above has kept Kasta, locks and scoring blocked meanwhile.
+            if (failedRollReconcileRef.current === gid && mountedRef.current
+                && activeGameIdRef.current === gid && !hasLiveRollRequest(gid)) {
+              void refreshGameStateRef.current?.(gid)?.catch(() => {});
+            }
+          });
+          request.then(
             (res) => {
               if (!res.error && Array.isArray(res.data?.dice)) resultDiagnostic.received('rpc');
               finish(() => {

@@ -86,7 +86,7 @@ describe('authoritative multiplayer recovery', () => {
     expect(vi.mocked(trackEvent).mock.calls.filter(call => call[0] === 'play_dice_result_timing')).toHaveLength(0);
     unmount();
   });
-  it('still ends recovery for a request that never answers and ignores success after that deadline', async () => {
+  it('blocks another roll after the recovery deadline until the live request answers', async () => {
     const { result, unmount } = await joined();
     let release: (value: unknown) => void = () => {};
     m.roll.mockImplementation(() => new Promise(resolve => { release = resolve; }));
@@ -94,9 +94,38 @@ describe('authoritative multiplayer recovery', () => {
     await act(async () => { void result.current.roll().then(value => { completed = value; }); await vi.advanceTimersByTimeAsync(29000); });
     expect(completed).toBe(false);
     expect(result.current.localRolling).toBe(false);
+    expect(result.current.rollPending).toBe(true);
+    await act(async () => { await expect(result.current.roll()).resolves.toBe(false); });
+    expect(m.roll).toHaveBeenCalledTimes(1);
+    unmount();
+  });
+  it('recovers a committed roll when its request answers after the recovery deadline', async () => {
+    const { result, unmount } = await joined();
+    let release: (value: unknown) => void = () => {};
+    m.roll.mockImplementation(() => new Promise(resolve => { release = resolve; }));
+    await act(async () => { void result.current.roll(); await vi.advanceTimersByTimeAsync(29000); });
+    expect(result.current.rollPending).toBe(true);
+    game = { ...game, rolls_left: 2, dice: [2,3,4,5,6] };
     await act(async () => { release({ data: { success: true, dice: [2,3,4,5,6], rolls_left: 2 }, error: null }); });
+    expect(result.current.gameState?.rollsLeft).toBe(2);
+    expect(result.current.gameState?.dice).toEqual([2,3,4,5,6]);
+    expect(result.current.rollPending).toBe(false);
+    expect(m.roll).toHaveBeenCalledTimes(1);
+    unmount();
+  });
+  it('releases a timed-out roll after the live request rejects and server state reloads', async () => {
+    const { result, unmount } = await joined();
+    let reject: (reason: Error) => void = () => {};
+    m.roll.mockImplementationOnce(() => new Promise((_, fail) => { reject = fail; }))
+      .mockResolvedValue({ data: { success: true, dice: [2,3,4,5,6], rolls_left: 2 }, error: null });
+    await act(async () => { void result.current.roll(); await vi.advanceTimersByTimeAsync(29000); });
+    expect(result.current.rollPending).toBe(true);
+    await act(async () => { reject(new TypeError('Load failed')); });
+    expect(result.current.rollPending).toBe(false);
     expect(result.current.gameState?.rollsLeft).toBe(3);
-    expect(result.current.gameState?.dice).toEqual([1,1,1,1,1]);
+    await act(async () => { void result.current.roll(); await vi.advanceTimersByTimeAsync(2200); });
+    expect(m.roll).toHaveBeenCalledTimes(2);
+    expect(result.current.gameState?.dice).toEqual([2,3,4,5,6]);
     unmount();
   });
   it('aborts a lock-wait roll after same-game resubscription', async () => {

@@ -20,6 +20,7 @@ export type Database = {
           created_at: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           attempt_id: string
           created_at?: string
@@ -46,6 +47,7 @@ export type Database = {
           device_id: string
           played: boolean
         }
+        ComputedFields: never
         Insert: {
           day: string
           device_id: string
@@ -67,6 +69,7 @@ export type Database = {
           source: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           activity_at: string
           forfeited_by?: string | null
@@ -90,6 +93,7 @@ export type Database = {
           game_id: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           game_id: string
           session_id: string
@@ -118,17 +122,18 @@ export type Database = {
       admin_stats_cache: {
         Row: {
           computed_at: string
-          data: Json
+          data: NonNullable<Json>
           id: number
         }
+        ComputedFields: never
         Insert: {
           computed_at?: string
-          data: Json
+          data: NonNullable<Json>
           id: number
         }
         Update: {
           computed_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: number
         }
         Relationships: []
@@ -149,6 +154,7 @@ export type Database = {
           platform: string | null
           session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           app_version?: string | null
           auth_user_id?: string | null
@@ -192,6 +198,7 @@ export type Database = {
           platform: string | null
           started_at: string
         }
+        ComputedFields: never
         Insert: {
           app_version?: string | null
           device_id?: string | null
@@ -221,6 +228,7 @@ export type Database = {
           price: number
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           available_until?: string | null
           id: string
@@ -241,6 +249,7 @@ export type Database = {
           session_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           prefer_white?: boolean
           session_id: string
@@ -260,6 +269,7 @@ export type Database = {
           updated_at: string
           yatzy_matches: number
         }
+        ComputedFields: never
         Insert: {
           session_id: string
           tier?: string
@@ -285,6 +295,7 @@ export type Database = {
           roll_no: number
           round: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dice: number[]
@@ -321,6 +332,7 @@ export type Database = {
           device_id: string
           label: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_id: string
@@ -349,6 +361,7 @@ export type Database = {
           status: string
           winner_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           finished_at?: string | null
@@ -392,6 +405,7 @@ export type Database = {
           to_name: string
           to_session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           from_name: string
@@ -428,6 +442,7 @@ export type Database = {
           to_name: string
           to_session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string
@@ -474,10 +489,11 @@ export type Database = {
           last_active_at: string
           player_index: number
           player_name: string
-          scores: Json
+          scores: NonNullable<Json>
           session_id: string
           yatzy_by_computer: boolean
         }
+        ComputedFields: never
         Insert: {
           away?: boolean
           game_id: string
@@ -487,7 +503,7 @@ export type Database = {
           last_active_at?: string
           player_index: number
           player_name: string
-          scores?: Json
+          scores?: NonNullable<Json>
           session_id: string
           yatzy_by_computer?: boolean
         }
@@ -500,7 +516,7 @@ export type Database = {
           last_active_at?: string
           player_index?: number
           player_name?: string
-          scores?: Json
+          scores?: NonNullable<Json>
           session_id?: string
           yatzy_by_computer?: boolean
         }
@@ -532,6 +548,7 @@ export type Database = {
           status: Database["public"]["Enums"]["game_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_player_index?: number
@@ -573,6 +590,7 @@ export type Database = {
           created_at: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           session_id: string
@@ -590,6 +608,7 @@ export type Database = {
           id: number
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           game_id: string
@@ -610,6 +629,7 @@ export type Database = {
           match_key: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           match_key: string
@@ -639,6 +659,7 @@ export type Database = {
           updated_at: string
           wanted_players: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           matched_game_id?: string | null
@@ -678,6 +699,7 @@ export type Database = {
           session_id: string
           success: boolean
         }
+        ComputedFields: never
         Insert: {
           attempt_id: string
           db_action_ms?: number | null
@@ -726,6 +748,7 @@ export type Database = {
           round: number | null
           sent_at: string
         }
+        ComputedFields: never
         Insert: {
           delivered?: boolean
           game_id: string
@@ -764,6 +787,7 @@ export type Database = {
           turn_notifications: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           device_id: string
           lang?: string | null
@@ -794,6 +818,7 @@ export type Database = {
           top: number
           total: number
         }
+        ComputedFields: never
         Insert: {
           finished_at: string
           game_id: string
@@ -832,6 +857,7 @@ export type Database = {
           taken_at: string
           total_ms: number
         }
+        ComputedFields: never
         Insert: {
           calls: number
           id?: number
@@ -859,6 +885,7 @@ export type Database = {
           reminders_sent: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           device_id: string
           last_sent_at?: string | null
@@ -879,6 +906,7 @@ export type Database = {
           session_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           image: string
           session_id: string
@@ -899,6 +927,7 @@ export type Database = {
           session_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           country: string
           created_at?: string
@@ -922,6 +951,7 @@ export type Database = {
           price_paid: number
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           bought_at?: string
           design_id: string
@@ -950,6 +980,7 @@ export type Database = {
           games_played: number
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           day: string
           games_played?: number
@@ -969,6 +1000,7 @@ export type Database = {
           session_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           name: string
           name_key: string
@@ -995,6 +1027,7 @@ export type Database = {
           updated_at: string
           xp: number
         }
+        ComputedFields: never
         Insert: {
           earned_day?: string
           earned_today?: number
@@ -1030,6 +1063,7 @@ export type Database = {
           token: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_id: string
@@ -1057,6 +1091,7 @@ export type Database = {
           key: string
           last_request_at: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           last_request_at?: string
@@ -1074,6 +1109,7 @@ export type Database = {
           inviter_session_id: string
           ip_hash: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1094,6 +1130,7 @@ export type Database = {
           created_at: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -1113,6 +1150,7 @@ export type Database = {
           invitee_session_id: string
           inviter_session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           game_id?: string | null
@@ -1134,6 +1172,7 @@ export type Database = {
           session_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           friends_count?: number
           gold_until: string
@@ -1154,6 +1193,7 @@ export type Database = {
           device_id: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_id: string
@@ -1173,6 +1213,7 @@ export type Database = {
           id: number
           sender_session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           game_id: string
@@ -1195,6 +1236,7 @@ export type Database = {
           seat_id: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1227,6 +1269,7 @@ export type Database = {
           id: string
           seat_id: string
         }
+        ComputedFields: never
         Insert: {
           delivered?: boolean | null
           dispatched_at?: string | null
@@ -1269,6 +1312,7 @@ export type Database = {
           session_id: string
           solo_until: string | null
         }
+        ComputedFields: never
         Insert: {
           expires_at?: string
           game_id?: string | null
@@ -1319,6 +1363,7 @@ export type Database = {
           id: number
           revision: number
         }
+        ComputedFields: never
         Insert: {
           countdown_at?: string | null
           id?: number
@@ -1337,6 +1382,7 @@ export type Database = {
           id: number
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           id?: never
@@ -1362,6 +1408,7 @@ export type Database = {
           id: number
           started_at: string
         }
+        ComputedFields: never
         Insert: {
           id: number
           started_at?: string
@@ -1383,6 +1430,7 @@ export type Database = {
           updated_at: string
           week_start: string
         }
+        ComputedFields: never
         Insert: {
           best_at?: string
           best_score?: number
@@ -1413,6 +1461,7 @@ export type Database = {
           sent_at: string
           session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           delivered?: boolean
           device_id: string
@@ -1434,6 +1483,7 @@ export type Database = {
           settled_at: string
           week_start: string
         }
+        ComputedFields: never
         Insert: {
           settled_at?: string
           week_start: string
@@ -1454,6 +1504,7 @@ export type Database = {
           week_start: string
           xp: number
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           awarded_at?: string
@@ -1491,17 +1542,18 @@ export type Database = {
       }
       world_leaders_cache: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          data: Json
+          data: NonNullable<Json>
           id?: number
           updated_at?: string
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           id?: number
           updated_at?: string
         }
@@ -1513,6 +1565,7 @@ export type Database = {
           match_key: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           match_key: string
@@ -1748,7 +1801,7 @@ export type Database = {
         Returns: boolean
       }
       claim_play_reminder_targets: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           device_id: string
           lang: string
@@ -1761,8 +1814,14 @@ export type Database = {
         Args: { p_device_id: string; p_session_id: string }
         Returns: boolean
       }
-      cleanup_abandoned_matches: { Args: never; Returns: number }
-      cleanup_unjoined_lobbies: { Args: never; Returns: number }
+      cleanup_abandoned_matches: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      cleanup_unjoined_lobbies: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       client_roll: {
         Args: {
           p_device_id: string
@@ -1855,7 +1914,10 @@ export type Database = {
         Returns: Json
       }
       expire_match: { Args: { p_game_id: string }; Returns: Json }
-      expire_stale_matches: { Args: never; Returns: number }
+      expire_stale_matches: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       finalize_matchmaking: { Args: { p_session_id: string }; Returns: Json }
       find_or_join_match: {
         Args: {
@@ -1913,7 +1975,7 @@ export type Database = {
       get_weekly_most_games: { Args: { p_limit?: number }; Returns: Json }
       get_weekly_rank: { Args: { p_session_id: string }; Returns: Json }
       get_weekly_reminder_targets: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           device_id: string
           lang: string
@@ -1926,8 +1988,8 @@ export type Database = {
         Args: { p_device_id: string; p_session_id: string }
         Returns: Json
       }
-      get_world_leader: { Args: never; Returns: Json }
-      get_world_leaders: { Args: never; Returns: Json }
+      get_world_leader: { Args: Record<PropertyKey, never>; Returns: Json }
+      get_world_leaders: { Args: Record<PropertyKey, never>; Returns: Json }
       get_world_rank: { Args: { p_session_id: string }; Returns: Json }
       get_year_ranks: { Args: { p_session_id: string }; Returns: Json }
       heartbeat: {
@@ -1943,7 +2005,10 @@ export type Database = {
         Args: { p_game: string; p_invitee: string; p_inviter: string }
         Returns: boolean
       }
-      internal_cleanup_diagnostics: { Args: never; Returns: undefined }
+      internal_cleanup_diagnostics: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       internal_create_quick_match: {
         Args: { p_names: string[]; p_sessions: string[]; p_size: number }
         Returns: string
@@ -1957,8 +2022,14 @@ export type Database = {
         Returns: boolean
       }
       internal_hof_rank: { Args: { p_session_id: string }; Returns: number }
-      internal_hof_week: { Args: never; Returns: string }
+      internal_hof_week: { Args: Record<PropertyKey, never>; Returns: string }
       internal_is_valid_timezone: { Args: { _tz: string }; Returns: boolean }
+      internal_local_match_scores: {
+        Args: { p_session_id: string }
+        Returns: {
+          total: number
+        }[]
+      }
       internal_record_friend_match: {
         Args: { p_game_id: string }
         Returns: undefined
@@ -1984,12 +2055,24 @@ export type Database = {
         }
         Returns: Json
       }
-      internal_settle_weekly_rewards: { Args: never; Returns: undefined }
-      internal_snapshot_perf: { Args: never; Returns: number }
+      internal_settle_weekly_rewards: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      internal_snapshot_perf: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       internal_tier_for: { Args: { p_n: number }; Returns: string }
       internal_tier_rank: { Args: { p_tier: string }; Returns: number }
-      internal_waiting_room_reconcile: { Args: never; Returns: undefined }
-      internal_waiting_room_take_push: { Args: never; Returns: Json }
+      internal_waiting_room_reconcile: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      internal_waiting_room_take_push: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       internal_warm_ping: { Args: { p_copies?: number }; Returns: undefined }
       join_game: {
         Args: {
@@ -2233,7 +2316,7 @@ export type Database = {
         Returns: Json
       }
       trusted_country_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           country: string
           games_played: number

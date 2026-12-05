@@ -124,7 +124,14 @@ export default function MultiplayerGamePage() {
   const gameShown = !!gameState;
   useEffect(() => { if (gameShown) reportPushTapGameShown(gameId); }, [gameShown, gameId]);
   const diceProfiles = useDiceProfiles(gameId, gameState?.players.map(p => p.name).join('|'));
-  const playerStats = usePlayerStats(gameId, gameState?.players.map(p => p.name).join('|'));
+  // Re-read card statistics on match completion and every explicit card open.
+  const [infoIndex, setInfoIndex] = useState<number | null>(null);
+  const [statsRefresh, setStatsRefresh] = useState(0);
+  const playerStats = usePlayerStats(gameId, `${gameState?.players.map(p => p.name).join('|')}|${status}|${statsRefresh}`);
+  const openPlayerInfo = (index: number) => {
+    setInfoIndex(index);
+    setStatsRefresh(value => value + 1);
+  };
   const gameAvatars = useGameAvatars(gameId, gameState?.players.map(p => p.name).join('|'));
   // Who is in the match right now: not marked away and active within ~75 s
   // (the server writes "still here" at most every 30 s).
@@ -162,7 +169,6 @@ export default function MultiplayerGamePage() {
   }, [gameId]);
   useEffect(() => { void syncOwnAvatar(); }, []);
   // Tapped player's dice level (bottom sheet); closes when the turn moves on.
-  const [infoIndex, setInfoIndex] = useState<number | null>(null);
   useEffect(() => { setInfoIndex(null); }, [gameState?.currentPlayerIndex]);
   const statsRecordedRef = useRef(false);
   const rejoinCalledRef = useRef<string | null>(null);
@@ -813,7 +819,7 @@ export default function MultiplayerGamePage() {
                     className={`mp-player-row flex items-center gap-2.5 px-2 py-1 rounded-xl transition-all ${
                       isCurrent ? 'bg-secondary/80' : ''
                     }`}
-                    onClick={() => { setInfoIndex(idx); trackEvent('dice_info_opened', { from: 'name' }); }}
+                    onClick={() => { openPlayerInfo(idx); trackEvent('dice_info_opened', { from: 'name' }); }}
                     role="button"
                     animate={{ scale: 1 }}
                     transition={{ type: 'spring', stiffness: 300, damping: 20 }}
@@ -868,7 +874,7 @@ export default function MultiplayerGamePage() {
             {/* Dice — tapping the opponent's dice shows their level */}
             <div
               className="mp-dice-column relative mt-2"
-              onClick={!isMyTurn ? () => { setInfoIndex(gameState.currentPlayerIndex); trackEvent('dice_info_opened', { from: 'dice' }); } : undefined}
+              onClick={!isMyTurn ? () => { openPlayerInfo(gameState.currentPlayerIndex); trackEvent('dice_info_opened', { from: 'dice' }); } : undefined}
             >
               <DiceArea
                 onTableEmptyChange={setDiceTableEmpty}

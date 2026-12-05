@@ -66,6 +66,30 @@ if (!platform || platform === 'ios') {
     ]) replace(signature, signature + '\n        guard bannerView === self.bannerView else { return }');
     replace('                    didFailToReceiveAdWithError error: Error) {', '                    didFailToReceiveAdWithError error: Error) {\n        // MRB_PRIVACY_BANNER_ERROR\n        guard bannerView === self.bannerView else { return }');
   }, [mark, 'bannerView?.delegate = nil', 'guard bannerView === self.bannerView']);
+  // Hiding before the SDK attaches its view must survive a late load callback.
+  // A tag lookup alone misses banners that are still loading off-screen.
+  const bannerFile = resolve(root, base + 'Banner/BannerExecutor.swift');
+  let bannerSource = await readFile(bannerFile, 'utf8');
+  const visibilityMark = 'MRB_BANNER_VISIBILITY_OWNER';
+  if (!bannerSource.includes(visibilityMark)) {
+    const replacements = [
+      ['    func showBanner(', `    // ${visibilityMark}\n    private var bannerHidden = true\n\n    func showBanner(`],
+      ['            self.bannerView = BannerView(adSize: bannerSize)', '            self.bannerHidden = false\n            self.bannerView = BannerView(adSize: bannerSize)'],
+      ['    func hideBanner(_ call: CAPPluginCall) {\n        DispatchQueue.main.async {', '    func hideBanner(_ call: CAPPluginCall) {\n        DispatchQueue.main.async {\n            self.bannerHidden = true\n            self.bannerView?.isHidden = true'],
+      ['    func resumeBanner(_ call: CAPPluginCall) {', '    func resumeBanner(_ call: CAPPluginCall) {\n        self.bannerHidden = false\n        self.bannerView?.isHidden = false'],
+      ['    func removeBanner(_ call: CAPPluginCall) {\n        self.removeBannerViewToView()', '    func removeBanner(_ call: CAPPluginCall) {\n        self.bannerHidden = true\n        self.discardPrivacyCache()'],
+      ['            rootViewController.view.addSubview(bannerView)', '            bannerView.isHidden = self.bannerHidden\n            rootViewController.view.addSubview(bannerView)'],
+      ['"width": bannerView.frame.width,\n                "height": bannerView.frame.height', '"width": self.bannerHidden ? 0 : bannerView.frame.width,\n                "height": self.bannerHidden ? 0 : bannerView.frame.height'],
+    ];
+    for (const [anchor, value] of replacements) {
+      if (!bannerSource.includes(anchor)) throw new Error(`Banner visibility anchor missing: ${anchor}`);
+      bannerSource = bannerSource.replace(anchor, value);
+    }
+  }
+  for (const value of [visibilityMark, 'self.bannerView?.isHidden = true', 'bannerView.isHidden = self.bannerHidden', 'self.bannerHidden ? 0 : bannerView.frame.height', 'self.bannerHidden = true\n        self.discardPrivacyCache()']) {
+    if (!bannerSource.includes(value)) throw new Error(`Banner visibility verification failed: ${value}`);
+  }
+  await writeFile(bannerFile, bannerSource);
   await patch(base + 'AppOpen/AppOpenAdPlugin.swift', replace => {
     replace('    private var preparedManagers:', `    // ${mark}
     private var privacyGeneration = 0

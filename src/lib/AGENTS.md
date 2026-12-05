@@ -7,3 +7,4 @@
 - AI keep choices use exact enumeration for both remaining rolls (local and server engines) so sampling luck can never pick obviously bad holds.
 - Computer play (app and online) uses the exact optimal table in supabase/functions/_shared/yatzy/optimal*.ts; regenerate optimal-table-data.ts with `bun scripts/build-yatzy-optimal.ts` whenever scoring rules change, never edit it. The app decodes it in a worker with a cooperatively yielding fallback and keeps the existing heuristic until ready, so startup never performs a full synchronous table decode.
 - Ads, UMP and ATT wait for the 2nd app launch (ad-launch-gate.ts), then are primed at Home open: first launch stays prompt-free.
+- Banner hides must own pending iOS views before SDK attachment; remove unwanted late loads in the JS queue so search ads cannot reappear in online matches.

@@ -46,7 +46,10 @@ const checks = {
       ['self.pendingLoads[adUnitID] === owner', 'SDK-svarsägare'],
       ['pending.calls.append(call)', 'återbruk av SDK-laddning'],
     ]]),
-    [ios + 'Banner/BannerExecutor.swift', [['func discardPrivacyCache()', 'cacherensning för banner']]],
+    [ios + 'Banner/BannerExecutor.swift', [['func discardPrivacyCache()', 'cacherensning för banner'],
+      ['MRB_BANNER_VISIBILITY_OWNER', 'dold banner förblir dold vid sen laddning'],
+      ['bannerView.isHidden = self.bannerHidden', 'synlighet före SDK-vyn läggs till'],
+      ['self.bannerHidden = true\n        self.discardPrivacyCache()', 'borttagning av ännu ej monterad banner']]],
     [ios + 'AppOpen/AppOpenAdPlugin.swift', [['func discardPrivacyCache()', 'cacherensning för appstartsannons'],
       ['call.reject(message, nil, nil, details)', 'strukturerad App Open felkod/feldomän']]],
     [ios + 'AppOpen/AppOpenAdManager.swift', [

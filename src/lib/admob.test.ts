@@ -575,6 +575,39 @@ describe.each(['ios', 'android'])('%s banner diagnostics and recovery', (platfor
     await m.hideGameBanner();
   });
 
+  it('removes a search banner that finishes loading after entering online gameplay', async () => {
+    const original = document.querySelector.bind(document);
+    const slot = vi.spyOn(document, 'querySelector').mockImplementation((selector) => selector === '[data-search-ad-slot]'
+      ? { getBoundingClientRect: () => ({ width: 300, height: 250, top: 0, bottom: 250 }) } as unknown as Element
+      : original(selector));
+    try {
+      const m = await import('./admob');
+      const search = m.showGameBanner('search');
+      await vi.advanceTimersByTimeAsync(15_000); await search;
+      expect(native.banner.show).toHaveBeenCalledOnce();
+      await m.hideGameBanner(); // useGameBanner(false) when online mounts
+      expect(native.banner.hide).toHaveBeenCalledOnce();
+      emit('b_loaded'); // SDK attaches the view after the earlier hide
+      await vi.advanceTimersByTimeAsync(0);
+      expect(native.banner.remove).toHaveBeenCalledOnce();
+      expect(document.documentElement.classList.contains('ad-banner-on')).toBe(false);
+      await vi.advanceTimersByTimeAsync(120_000);
+      expect(native.banner.show).toHaveBeenCalledOnce();
+      expect(native.banner.resume).not.toHaveBeenCalled();
+    } finally { slot.mockRestore(); }
+  });
+
+  it('keeps a late-loaded local banner when the new local match wants it', async () => {
+    const m = await import('./admob');
+    const local = m.showGameBanner();
+    await vi.advanceTimersByTimeAsync(15_000); await local;
+    emit('b_loaded');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(native.banner.remove).not.toHaveBeenCalled();
+    expect(document.documentElement.classList.contains('ad-banner-on')).toBe(true);
+    await m.hideGameBanner();
+  });
+
   it('shows a local banner without waiting for an SDK-triggered game refit', async () => {
     const game = document.createElement('div');
     game.className = 'local-game';

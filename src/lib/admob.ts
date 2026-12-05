@@ -1241,6 +1241,19 @@ function ensureBannerListeners(mod: AdMobModule): Promise<void> {
         bannerLoaded = true;
         bannerFailed = false;
         reportBanner('loaded');
+        if (!bannerWanted) {
+          // iOS may attach a still-loading view after hideBanner already ran.
+          // Never let that late callback restore the search ad inside a match.
+          void queueBannerOperation(async () => {
+            if (bannerWanted) return;
+            await mod.AdMob.removeBanner();
+            bannerShown = false;
+            bannerParked = false;
+            bannerLoaded = false;
+            clearTimeout(bannerParkTimer);
+            reportBanner('removed');
+          }).catch((error) => reportBanner('remove_failed', reasonOf(error)));
+        }
       }));
       handles.push(await mod.AdMob.addListener(mod.BannerAdPluginEvents.FailedToLoad, (error) => {
         bannerLoaded = false;

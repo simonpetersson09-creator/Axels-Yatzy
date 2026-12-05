@@ -46,6 +46,8 @@ describe('verify-admob-patches', () => {
       '"privacyCacheVersion": 1',
       'self.consentExecutor.plugin = self\n            self.consentExecutor.showPrivacyOptionsForm(',
       'func discardPrivacyCache()',
+      'MRB_BANNER_VISIBILITY_OWNER', 'bannerView.isHidden = self.bannerHidden',
+      'self.bannerHidden = true\n        self.discardPrivacyCache()',
       'MRB_FULLSCREEN_LOAD_OWNER', 'self.pendingLoads[adUnitID] === owner', 'pending.calls.append(call)',
       'MRB_APP_OPEN_EXPIRY',
       'private let maxAdAge: TimeInterval = 45 * 60',
@@ -93,5 +95,14 @@ describe('verify-admob-patches', () => {
       return path.endsWith('RewardAdPluginEvents.kt') ? source.replace('override val Showed', 'private val Showed') : source;
     });
     expect(missing).toContain('RewardAdPluginEvents.kt: publik getter getShowed() kan inte verifieras');
+  });
+
+  it('rejects an iOS banner that can attach visibly after being hidden', async () => {
+    const missing: string[] = await verify('ios', async (path: string) => {
+      const source = await readFile(`node_modules/@capacitor-community/admob/${path}`, 'utf8');
+      return path.endsWith('BannerExecutor.swift')
+        ? source.replace('bannerView.isHidden = self.bannerHidden', 'bannerView.isHidden = false') : source;
+    });
+    expect(missing).toContain('ios/Sources/AdMobPlugin/Banner/BannerExecutor.swift: synlighet före SDK-vyn läggs till');
   });
 });

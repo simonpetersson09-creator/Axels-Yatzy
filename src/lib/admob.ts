@@ -1232,6 +1232,22 @@ function scheduleBannerRetry() {
     void queueBannerOperation(() => showBannerForScreen(stale, owner.placement));
   }, BANNER_RETRY_DELAY_MS);
 }
+/** Connectivity return: run a pending banner retry now (same 3-retry cap) and
+ *  re-prepare a failed interstitial. Preparation only — never presents an ad. */
+export function handleNetworkOnline() {
+  const owner = bannerLoadOwner;
+  if (bannerRetryTimer !== undefined && owner && !owner.stale() && bannerFailed
+    && document.visibilityState === 'visible' && bannerRetryCount < BANNER_MAX_RETRIES) {
+    clearTimeout(bannerRetryTimer);
+    bannerRetryTimer = undefined;
+    bannerRetryCount += 1;
+    reportBanner('retry_requested', 'network_online');
+    const stale = () => owner.stale() || document.visibilityState !== 'visible';
+    void queueBannerOperation(() => showBannerForScreen(stale, owner.placement));
+  }
+  if (lastPrepareError && !preparedAt && !preparing && initialized) void preloadInterstitial();
+}
+if (typeof window !== 'undefined') window.addEventListener('online', () => handleNetworkOnline());
 function queueBannerOperation(action: () => Promise<void>): Promise<void> {
   const next = bannerOperations.then(action);
   bannerOperations = next.catch(() => {});

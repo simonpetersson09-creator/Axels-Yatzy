@@ -119,6 +119,19 @@ describe.each(['ios', 'android'])('%s post-match interstitial', (platform) => {
     expect(diagnostics.prepare).toHaveBeenCalledTimes(2);
   });
 
+  it('re-prepares a failed interstitial when the network returns, without presenting', async () => {
+    diagnostics.prepare.mockRejectedValueOnce(new Error('offline'));
+    const m = await import('./admob');
+    expect(await m.preloadInterstitial()).toBe(false);
+    window.dispatchEvent(new Event('online'));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(diagnostics.prepare).toHaveBeenCalledTimes(2);
+    window.dispatchEvent(new Event('online'));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(diagnostics.prepare).toHaveBeenCalledTimes(2);
+    expect(native.show).not.toHaveBeenCalled();
+  });
+
   it('records no-fill without presenting an ad', async () => {
     diagnostics.prepare.mockRejectedValueOnce(new Error('No ad to show'));
     const m = await import('./admob');

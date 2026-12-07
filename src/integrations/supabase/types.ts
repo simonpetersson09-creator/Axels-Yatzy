@@ -138,6 +138,25 @@ export type Database = {
         }
         Relationships: []
       }
+      admin_suspect_reviews: {
+        Row: {
+          decided_at: string
+          decision: string
+          device_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          decided_at?: string
+          decision: string
+          device_id: string
+        }
+        Update: {
+          decided_at?: string
+          decision?: string
+          device_id?: string
+        }
+        Relationships: []
+      }
       analytics_events: {
         Row: {
           app_version: string | null
@@ -1772,6 +1791,11 @@ export type Database = {
         Args: { _day: string; _first_days: string[] }
         Returns: number
       }
+      admin_review_suspect: {
+        Args: { _decision: string; _device_id: string }
+        Returns: undefined
+      }
+      admin_suspect_players: { Args: { _days?: number }; Returns: Json }
       award_ad_xp: {
         Args: { p_device_id: string; p_session_id: string }
         Returns: Json

@@ -57,6 +57,18 @@ Deno.serve(async (req) => {
     if (error) return json({ error: error.message }, 500);
     return json({ best: data ?? null });
   }
+  if (body.view === 'suspects') {
+    const { data, error } = await supabase.rpc('admin_suspect_players', { _days: 14 });
+    if (error) return json({ error: 'Suspects unavailable' }, 500);
+    return json({ suspects: data ?? [] });
+  }
+  if (body.view === 'review-suspect') {
+    const decision = body.decision === 'excluded' ? 'excluded' : body.decision === 'normal' ? 'normal' : null;
+    if (!decision || typeof body.deviceId !== 'string' || body.deviceId.length > 200) return json({ error: 'Bad request' }, 400);
+    const { error } = await supabase.rpc('admin_review_suspect', { _device_id: body.deviceId, _decision: decision });
+    if (error) return json({ error: 'Review failed' }, 500);
+    return json({ ok: true });
+  }
   if (body.view === 'cached') {
     const { data } = await supabase.from('admin_stats_cache').select('data,computed_at').eq('id', 1).maybeSingle();
     return json({ days: data?.data ?? null, computedAt: data?.computed_at ?? null });

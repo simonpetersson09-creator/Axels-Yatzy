@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import AdminLineChart from "@/components/AdminLineChart";
 import AdminBestTimes from "@/components/AdminBestTimes";
 import AdminAdDiagnostics from "@/components/AdminAdDiagnostics";
+import AdminSuspects from "@/components/AdminSuspects";
 import { adminVisibleDays } from "@/lib/admin-period";
 import { adminAuthHeaders, captureAdminHubToken, clearAdminHubToken } from '@/lib/admin-hub-session';
 import {
@@ -271,6 +272,7 @@ export default function AdminPage({ diagram = false }: { diagram?: boolean }) {
       {error && <p className="text-sm text-destructive mb-2">{error}</p>}
       {visibleRows.some((r) => r.incomplete_columns?.length) && <p className="text-sm text-muted-foreground mb-3">† Ofullständigt underlag efter matchstädningen den 6 november. Äldre onlinematcher är delvis återställda; dagfördelningen kan avvika. Medel, summor och rekord visas inte där fullständig historik saknas. Appåldern kan även påverkas framåt.</p>}
       <AdminAdDiagnostics adminKey={adminKey} hubToken={hubToken} />
+      <AdminSuspects headers={adminAuthHeaders(adminKey, hubToken)} />
       {rows === null ? (
         <div className="py-12 flex items-center justify-center gap-2 text-muted-foreground" role="status">
           {loading ? <><RefreshCw className="h-5 w-5 motion-safe:animate-spin" />Hämtar statistik…</> : <Button variant="outline" onClick={() => void load(adminKey)}><RefreshCw />Försök igen</Button>}

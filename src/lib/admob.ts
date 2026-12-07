@@ -1247,7 +1247,13 @@ export function handleNetworkOnline() {
   }
   if (lastPrepareError && !preparedAt && !preparing && initialized) void preloadInterstitial();
 }
-if (typeof window !== 'undefined') window.addEventListener('online', () => handleNetworkOnline());
+if (typeof window !== 'undefined') {
+  // One listener per window, even if this module is evaluated again.
+  const w = window as unknown as { __adOnlineHandler?: () => void };
+  if (w.__adOnlineHandler) window.removeEventListener('online', w.__adOnlineHandler);
+  w.__adOnlineHandler = () => handleNetworkOnline();
+  window.addEventListener('online', w.__adOnlineHandler);
+}
 function queueBannerOperation(action: () => Promise<void>): Promise<void> {
   const next = bannerOperations.then(action);
   bannerOperations = next.catch(() => {});

@@ -47,4 +47,4 @@
 - Online locks send full batches (per-die toggles legacy); notice expiry ignores score updates.
 - iOS lifecycle patch follows diagnostics: UMP/ATT locks survive caller timeouts; ATT waits for active main-thread presenter/notDetermined. Android Rewarded uses Kotlin getters.
 
-- Admin forfeits count only games with at least one dice roll (dice_roll_log); archived unrolled forfeits are marked 'unplayed'. Why: abandoned rematches/lobbies aren't real forfeits.
+- Admin forfeits need ≥1 dice_roll_log row (archive: 'unplayed'); abandoned rematches aren't forfeits.

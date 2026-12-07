@@ -27,6 +27,9 @@ const FAILED_ROLL_SETTLE_MAX_MS = 5000;
 // When each match's server snapshot was last applied, and what the screen
 // believed (turn/round/rolls) — attached to every issue for event ordering.
 const mpSnapshotAt = new Map<string, number>();
+/** When the app last returned to the foreground; dice catching up just after it is not a fault. */
+let mpLastResumeAt = 0;
+export function markMpResumed(at = Date.now()) { mpLastResumeAt = at; }
 let mpViewContext: (() => Record<string, unknown>) | null = null;
 function reportMpIssue(kind: string, gameId: string | null | undefined, meta: Record<string, unknown> = {}) {
   try {
@@ -165,6 +168,7 @@ export function useMultiplayerGame() {
     let remove: (() => void) | undefined;
     void App.addListener('appStateChange', ({ isActive }) => {
       nativeActiveRef.current = isActive;
+      if (isActive) markMpResumed();
       if (stateRef.current.gameId) trackEvent('play_mp_lifecycle', { active: isActive, source: 'native' }, { gameId: stateRef.current.gameId, gameMode: 'multiplayer' });
     }).then(handle => {
       if (disposed) void handle.remove();
@@ -393,7 +397,7 @@ export function useMultiplayerGame() {
     }
     if (prevGS && prevGS.dice.length === 5) {
       const jumped = visible.lockedDice.filter((held, i) => held && prevGS.lockedDice[i] && prevGS.dice[i] !== visible.dice[i]).length;
-      if (jumped > 0) reportDiceIssue('dice_value_jump', gid, { jumped });
+      if (jumped > 0) reportDiceIssue('dice_value_jump', gid, { jumped, ...(mpLastResumeAt ? { sinceResumeMs: Date.now() - mpLastResumeAt } : {}) });
     }
     pendingRollUpdateRef.current = visible;
     remoteResultAtRef.current = Date.now();
@@ -2033,6 +2037,7 @@ export function useMultiplayerGame() {
         if (coalesceTimer) { clearTimeout(coalesceTimer); coalesceTimer = null; }
         markAway(); return;
       }
+      markMpResumed();
       // Skip if we just ran (another resume event firing back-to-back)
       if (Date.now() - lastRunAt < 1000) return;
       if (coalesceTimer) return;

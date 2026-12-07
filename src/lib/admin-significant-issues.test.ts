@@ -3,7 +3,7 @@ import postgres from 'postgres';
 import { afterAll, describe, expect, it } from 'vitest';
 
 const db = process.env.SUPABASE_DB_URL ? postgres(process.env.SUPABASE_DB_URL, { max: 1, prepare: false }) : null;
-const helper = readFileSync('drizzle/migrations/0140_admin_significant_problem_events.sql', 'utf8').split('REVOKE ALL')[0];
+const helper = readFileSync('drizzle/migrations/0147_admin_hide_benign_issues.sql', 'utf8').split('REVOKE ALL')[0];
 afterAll(async () => { await db?.end(); });
 
 describe.skipIf(!db)('significant admin issues (connection-local SQL)', () => {
@@ -30,6 +30,15 @@ describe.skipIf(!db)('significant admin issues (connection-local SQL)', () => {
   });
   it.each(['roll_failed', 'lock_error', 'submit_failed', 'score_mismatch', 'dice_value_jump', 'dice_slow_result', 'forfeit_failed', 'forfeit_slow'])('preserves meaningful %s', async kind => {
     expect(await significant({ kind })).toBe(true);
+  });
+  it('hides a score sent after the game already ended, keeps other submit failures', async () => {
+    expect(await significant({ kind: 'submit_failed', err: 'Spelet är inte aktivt' })).toBe(false);
+    expect(await significant({ kind: 'submit_failed', err: 'timeout' })).toBe(true);
+  });
+  it('hides dice catch-up within 5 s of returning to the app only', async () => {
+    expect(await significant({ kind: 'dice_value_jump', sinceResumeMs: 250 })).toBe(false);
+    expect(await significant({ kind: 'dice_value_jump', sinceResumeMs: 5001 })).toBe(true);
+    expect(await significant({ kind: 'dice_value_jump', jumped: 1 })).toBe(true);
   });
   it('handles malformed timing without mistaking snapshot age for elapsed wait', async () => {
     expect(await significant({ kind: 'turn_change_blocked', waitedMs: 'unknown', ms: {}, snapAgeMs: 90000 })).toBe(false);

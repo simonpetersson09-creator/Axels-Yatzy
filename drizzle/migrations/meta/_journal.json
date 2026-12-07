@@ -1030,6 +1030,13 @@
       "when": 1796669150178,
       "tag": "0146_admin_forfeits_require_roll",
       "breakpoints": true
+    },
+    {
+      "idx": 147,
+      "version": "7",
+      "when": 1796671045083,
+      "tag": "0147_admin_hide_benign_issues",
+      "breakpoints": true
     }
   ]
 }

@@ -38,8 +38,20 @@ export default function AdminSuspects({ headers }: { headers: Record<string, str
     await load();
   };
 
+  const pending = rows?.filter((r) => r.decision === null).length ?? 0;
   return (
-    <section className="mt-6 rounded-md border border-border bg-card p-3">
+    <>
+    {pending > 0 && (
+      <button
+        type="button"
+        role="alert"
+        onClick={() => document.getElementById("admin-suspects")?.scrollIntoView({ behavior: "smooth" })}
+        className="fixed top-3 left-1/2 z-50 -translate-x-1/2 rounded-full bg-destructive px-4 py-2 text-sm font-medium text-destructive-foreground shadow-lg"
+      >
+        {pending === 1 ? "1 ny spelare" : `${pending} nya spelare`} på listan över misstänkt automatiskt spel – visa
+      </button>
+    )}
+    <section id="admin-suspects" className="mt-6 rounded-md border border-border bg-card p-3">
       <h2 className="font-semibold">Misstänkt automatiskt spel (senaste 14 dagarna)</h2>
       <p className="text-xs text-muted-foreground mb-2">Visar appenheter med minst två tecken. Ingen tas bort automatiskt.</p>
       {error && <p className="text-sm text-destructive">Listan kunde inte hämtas.</p>}
@@ -49,7 +61,7 @@ export default function AdminSuspects({ headers }: { headers: Record<string, str
         {rows?.map((r) => (
           <li key={r.device_id} className="rounded border border-border p-2 text-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-medium">{r.name ?? "Okänt namn"} · {r.matches} matcher</span>
+              <span className="font-medium">{r.decision === null && <span className="mr-1 rounded bg-destructive px-1.5 text-xs text-destructive-foreground">Ny</span>}{r.name ?? "Okänt namn"} · {r.matches} matcher</span>
               {r.decision === "excluded" ? <span className="text-xs text-muted-foreground">Borttagen från topplistan</span> : (
                 <span className="flex gap-2">
                   <Button size="sm" variant="destructive" disabled={busy === r.device_id} onClick={() => void review(r.device_id, "excluded")}>Ta bort från topplistan</Button>
@@ -66,5 +78,6 @@ export default function AdminSuspects({ headers }: { headers: Record<string, str
         ))}
       </ul>
     </section>
+    </>
   );
 }

@@ -124,7 +124,12 @@ describe.each(['ios', 'android'])('%s post-match interstitial', (platform) => {
     const first = m.preloadInterstitial();
     await vi.advanceTimersByTimeAsync(0);
     const second = m.preloadInterstitial();
-    expect(await m.showPostMatchInterstitial({ matchKey: 'test-match', action: 'home' })).toBe('unavailable');
+    let settled = false;
+    const shown = m.showPostMatchInterstitial({ matchKey: 'test-match', action: 'home' }).finally(() => { settled = true; });
+    await vi.advanceTimersByTimeAsync(m.POST_MATCH_LOAD_WAIT_MS - 100);
+    expect(settled).toBe(false);
+    await vi.advanceTimersByTimeAsync(100);
+    expect(await shown).toBe('unavailable');
     await vi.advanceTimersByTimeAsync(10_000);
     expect(await first).toBe(false);
     expect(await second).toBe(false);

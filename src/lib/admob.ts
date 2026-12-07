@@ -111,6 +111,8 @@ let initializedModule: AdMobModule | null = null;
 let initializationPromise: Promise<AdMobModule> | null = null;
 let preparedAt = 0;
 let preparing: Promise<boolean> | null = null;
+/** Post-match: longest wait for an ad that is still loading. */
+export const POST_MATCH_LOAD_WAIT_MS = 1_500;
 let showing = false;
 let dismissListenerAttached = false;
 let lastPrepareError: string | undefined;
@@ -647,6 +649,13 @@ async function showInterstitial(kind: 'optional' | 'postMatch', context?: { matc
   if (!adAllowed(generation)) return skip('busy', 'ads_not_ready');
   if (!isAdMobAvailable()) return skip('unavailable', 'native_unavailable');
   if (showing || rewardedShowing || appOpenShowing) return skip('busy', 'another_ad_active');
+  // Still loading: wait briefly (never longer) instead of skipping at once.
+  if (kind === 'postMatch' && !preparedAt && preparing) {
+    const pending = preparing;
+    await Promise.race([pending.catch(() => false), new Promise((r) => setTimeout(r, POST_MATCH_LOAD_WAIT_MS))]);
+    if (!adAllowed(generation)) return skip('busy', 'ads_not_ready');
+    if (showing || rewardedShowing || appOpenShowing) return skip('busy', 'another_ad_active');
+  }
   if (kind === 'postMatch' && (!preparedAt || Date.now() - preparedAt >= PREPARED_TTL_MS)) return skip('unavailable', preparedAt ? 'cache_expired' : preparing ? 'still_loading' : 'not_loaded');
   showing = true;
   let lastShowError: string | undefined;
@@ -670,6 +679,16 @@ async function showInterstitial(kind: 'optional' | 'postMatch', context?: { matc
     if (!adAllowed(generation)) return skip('unavailable', 'ads_state_changed');
     if (kind === 'postMatch') {
       reportAd(kind, 'show_requested', startedAt, undefined, details);
+      // Diagnostics only: note when the app leaves the foreground mid-show.
+      if (typeof document !== 'undefined') {
+        const onHidden = () => {
+          if (document.visibilityState !== 'hidden') return;
+          document.removeEventListener('visibilitychange', onHidden);
+          reportAd(kind, 'backgrounded_during_show', startedAt, undefined, details);
+        };
+        document.addEventListener('visibilitychange', onHidden);
+        listeners.push({ remove: async () => document.removeEventListener('visibilitychange', onHidden) } as never);
+      }
       suppressAppOpenUntil = Date.now() + APP_OPEN_SUPPRESS_AFTER_REWARDED_MS;
       // Never free an uncancellable native attempt just because a timer elapsed.
       void mod.AdMob.showInterstitial().catch((err) => { lastShowError = reasonOf(err); settle('failed'); });

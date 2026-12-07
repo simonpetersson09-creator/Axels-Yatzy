@@ -5,14 +5,17 @@ vi.mock('@/lib/admob', () => ads);
 import { usePostMatchPreload } from './usePostMatchPreload';
 beforeEach(() => ads.preloadInterstitial.mockClear());
 afterEach(cleanup);
-it('preloads only at the end and once per match, including repeated turns', () => {
-  const { rerender } = renderHook(({ key, round }) => usePostMatchPreload(key, round, true), { initialProps: { key: 'a', round: 12 } });
-  expect(ads.preloadInterstitial).not.toHaveBeenCalled();
+it('checks at match start and once near the end per match, including repeated turns', () => {
+  const { rerender } = renderHook(({ key, round }) => usePostMatchPreload(key, round, true), { initialProps: { key: 'a', round: 1 } });
+  expect(ads.preloadInterstitial).toHaveBeenCalledExactlyOnceWith(0);
+  rerender({ key: 'a', round: 5 }); rerender({ key: 'a', round: 12 });
+  expect(ads.preloadInterstitial).toHaveBeenCalledOnce();
   rerender({ key: 'a', round: 13 });
   rerender({ key: 'a', round: 14 }); rerender({ key: 'a', round: 15 });
-  expect(ads.preloadInterstitial).toHaveBeenCalledOnce();
-  rerender({ key: 'b', round: 13 });
   expect(ads.preloadInterstitial).toHaveBeenCalledTimes(2);
+  expect(ads.preloadInterstitial).toHaveBeenLastCalledWith(15 * 60_000);
+  rerender({ key: 'b', round: 13 });
+  expect(ads.preloadInterstitial).toHaveBeenCalledTimes(3);
 });
 it('never requests inventory without a match identity', () => {
   renderHook(() => usePostMatchPreload(null, 13, true));

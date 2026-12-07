@@ -562,7 +562,8 @@ async function initializeAds(generation: number): Promise<AdMobModule> {
  * Förladdar en interstitial i bakgrunden. Visar ALDRIG något.
  * Säker att anropa när som helst – den kan inte trigga visning.
  */
-export async function preloadInterstitial(): Promise<boolean> {
+/** minFreshMs: also reload a cached ad that would expire within this time. */
+export async function preloadInterstitial(minFreshMs = 0): Promise<boolean> {
   const generation = adGeneration;
   const startedAt = Date.now();
   let loadId = interstitialLoadId;
@@ -573,7 +574,7 @@ export async function preloadInterstitial(): Promise<boolean> {
     log('load_reused_pending');
     return withTimeout(preparing, PREPARE_TIMEOUT_MS, 'prepare').catch(() => false);
   }
-  if (preparedAt && Date.now() - preparedAt < PREPARED_TTL_MS) { log('load_reused_ready'); return true; }
+  if (preparedAt && Date.now() - preparedAt < PREPARED_TTL_MS - minFreshMs) { log('load_reused_ready'); return true; }
   if (preparedAt) log('cache_expired');
   interstitialLoadId = `${interstitialLogSession}:${++interstitialLoadSequence}`;
   loadId = interstitialLoadId;

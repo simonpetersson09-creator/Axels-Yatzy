@@ -31,11 +31,25 @@ describe('return-away Home lifecycle', () => {
     expect(h.preload).toHaveBeenCalledExactlyOnceWith('background');
     expect(h.show).not.toHaveBeenCalled();
   });
-  it.each(['/game', '/multiplayer-game', '/waiting-room', '/settings', '/admin'])('does not preload when backgrounded from %s', async path => {
+  it.each(['/game', '/multiplayer-game', '/waiting-room', '/results', '/admin'])('does not preload when backgrounded from %s', async path => {
     const h = await harness(); h.window.location.pathname = path; h.state(false);
     expect(h.preload).not.toHaveBeenCalled();
     await vi.advanceTimersByTimeAsync(20_000); h.state(true);
     expect(h.show).not.toHaveBeenCalled();
+  });
+  it.each(['/settings', '/stats', '/guide', '/friends', '/friend-stats'])('shows a return ad on %s without preloading there', async path => {
+    const h = await harness(); h.window.location.pathname = path; h.state(false);
+    expect(h.preload).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(10_000); h.state(true); await vi.advanceTimersByTimeAsync(0);
+    expect(h.show).toHaveBeenCalledOnce(); expect(h.show.mock.calls[0][1]).toBe('resume');
+  });
+  it('cancels a menu-page return ad when a notification navigates into a match', async () => {
+    const h = await harness(); let permitted: () => boolean = () => false;
+    h.show.mockImplementation(async allowed => { permitted = allowed; return false; });
+    h.window.location.pathname = '/stats'; h.state(false); await vi.advanceTimersByTimeAsync(10_000);
+    h.state(true); await vi.advanceTimersByTimeAsync(0);
+    expect(permitted()).toBe(true); h.window.location.pathname = '/multiplayer-game'; expect(permitted()).toBe(false);
+    h.window.location.pathname = '/stats'; h.state(false); expect(permitted()).toBe(false);
   });
   it('only preloads on the next departure from Home after an in-game departure', async () => {
     const h = await harness(); h.window.location.pathname = '/game'; h.state(false);

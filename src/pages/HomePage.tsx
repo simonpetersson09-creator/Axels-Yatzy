@@ -84,7 +84,17 @@ const RESUME_AD_MIN_AWAY_MS = 10_000;
 /** Leaving Home or backgrounding permanently invalidates the current return. */
 let resumeHomeEpoch = 0;
 let resumeWatcherInstalled = false;
+/** Calm menu pages where a return ad may also show; never matches, waiting room, results or admin. */
+const RESUME_AD_EXTRA_PAGES = new Set(['/settings', '/stats', '/guide', '/friends', '/friend-stats']);
 async function tryShowResumeAd() {
+  const path = window.location.pathname;
+  if (path !== '/' && RESUME_AD_EXTRA_PAGES.has(path) && document.visibilityState === 'visible') {
+    const epoch = resumeHomeEpoch;
+    // A notification tap that navigates away cancels the ad before presentation.
+    const stillHere = () => epoch === resumeHomeEpoch && window.location.pathname === path && document.visibilityState === 'visible';
+    if (await showAppOpenAd(stillHere, 'resume')) trackEvent('resume_ad');
+    return;
+  }
   if (!onStartScreen()) { trackAdOpportunity('appOpen', 'resume', 'skipped', 'not_on_home'); return; }
   const epoch = resumeHomeEpoch;
   if (await tryPendingPostMatchAd(() => epoch === resumeHomeEpoch && onStartScreen())) return;

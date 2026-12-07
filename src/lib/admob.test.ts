@@ -109,6 +109,16 @@ describe.each(['ios', 'android'])('%s post-match interstitial', (platform) => {
     expect(diagnostics.trackEvent).toHaveBeenCalledWith('ad_opportunity', expect.objectContaining({ kind: 'postMatch', source: 'exit', result: 'skipped', reason: 'not_loaded', attempt_id: expect.any(String) }));
   });
 
+  it('reloads a cached interstitial only when it would expire within the requested freshness', async () => {
+    const m = await import('./admob');
+    expect(await m.preloadInterstitial()).toBe(true);
+    await vi.advanceTimersByTimeAsync(31 * 60_000);
+    expect(await m.preloadInterstitial()).toBe(true);
+    expect(diagnostics.prepare).toHaveBeenCalledOnce();
+    expect(await m.preloadInterstitial(15 * 60_000)).toBe(true);
+    expect(diagnostics.prepare).toHaveBeenCalledTimes(2);
+  });
+
   it('records no-fill without presenting an ad', async () => {
     diagnostics.prepare.mockRejectedValueOnce(new Error('No ad to show'));
     const m = await import('./admob');

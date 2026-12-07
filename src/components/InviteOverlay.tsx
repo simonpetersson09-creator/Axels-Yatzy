@@ -1,6 +1,7 @@
 // Global overlay that listens for incoming friend invites and lets the user
 // accept/decline them. Mounted once near the app root. Queues multiple pending
 // invites and shows them one at a time.
+import { continueFromResults } from '@/hooks/usePostMatchExit';
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -227,7 +228,8 @@ export default function InviteOverlay() {
             toast.success(t('invAcceptedOpenFromHome', { name: row.to_name }));
           } else {
             toast.success(t('invAccepted', { name: row.to_name }));
-            navigate(`/multiplayer-game?gameId=${row.game_id}`);
+            const target = `/multiplayer-game?gameId=${row.game_id}`;
+            if (!continueFromResults(() => navigate(target))) navigate(target);
           }
         } else {
           markOutboundHandled(key);
@@ -310,7 +312,9 @@ export default function InviteOverlay() {
       handledRef.current.add(inv.id);
       setQueue((cur) => cur.filter((r) => r.id !== inv.id));
       if (action === 'accept' && res.gameId) {
-        navigate(`/multiplayer-game?gameId=${res.gameId}`);
+        const target = `/multiplayer-game?gameId=${res.gameId}`;
+        // A rematch accepted on the results screen still shows the post-match ad first.
+        if (!continueFromResults(() => navigate(target))) navigate(target);
       } else if (action === 'decline') {
         toast.message(t('invDeclinedToast', { name: inv.from_name }));
       }

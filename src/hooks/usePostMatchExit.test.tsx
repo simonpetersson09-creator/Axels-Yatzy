@@ -4,7 +4,7 @@ const ads = vi.hoisted(() => ({ preload: vi.fn(async () => true), show: vi.fn(as
 const analytics = vi.hoisted(() => ({ trackEvent: vi.fn() }));
 vi.mock('@/lib/analytics', () => analytics);
 vi.mock('@/lib/admob', () => ({ preloadInterstitial: ads.preload, showPostMatchInterstitial: ads.show }));
-import { usePostMatchExit } from './usePostMatchExit';
+import { continueFromResults, usePostMatchExit } from './usePostMatchExit';
 
 describe('completed-match home exit', () => {
   beforeEach(() => { analytics.trackEvent.mockClear(); ads.preload.mockClear(); ads.show.mockReset(); ads.show.mockResolvedValue('shown'); });
@@ -109,5 +109,32 @@ describe('completed-match home exit', () => {
     await act(async () => { await result.current.leave(replay); });
     expect(replay).toHaveBeenCalledOnce();
     expect(home).not.toHaveBeenCalled();
+  });
+});
+describe('accepted rematch from results', () => {
+  beforeEach(() => { ads.show.mockReset(); ads.show.mockResolvedValue('shown'); });
+  afterEach(cleanup);
+
+  it('shows the post-match ad before opening the accepted match', async () => {
+    renderHook(() => usePostMatchExit('online:rematch-a', true, vi.fn()));
+    const open = vi.fn();
+    let handled = false;
+    await act(async () => { handled = continueFromResults(open); });
+    expect(handled).toBe(true);
+    expect(ads.show).toHaveBeenCalledTimes(1);
+    expect(open).toHaveBeenCalledTimes(1);
+  });
+
+  it('opens directly when no finished match owes an ad', () => {
+    renderHook(() => usePostMatchExit('online:rematch-b', false, vi.fn()));
+    expect(continueFromResults(vi.fn())).toBe(false);
+    expect(ads.show).not.toHaveBeenCalled();
+  });
+
+  it('never shows a second ad for the same match', async () => {
+    const { result } = renderHook(() => usePostMatchExit('online:rematch-c', true, vi.fn()));
+    await act(async () => { await result.current.leave(); });
+    expect(continueFromResults(vi.fn())).toBe(false);
+    expect(ads.show).toHaveBeenCalledTimes(1);
   });
 });

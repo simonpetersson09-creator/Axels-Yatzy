@@ -6,6 +6,18 @@ import { markPendingPostMatchAd, settlePostMatchAd } from '@/lib/pending-post-ma
 // A result can be revisited without presenting another ad for the same match.
 const attemptedMatches = new Set<string>();
 
+// The mounted results screen whose finished match has not shown its ad yet.
+// Accepting an invite (rematch) from there exits through the same ad path.
+let activeResultsExit: { matchKey: string; busy: { current: boolean }; leave: (onContinue?: () => void) => Promise<void> } | null = null;
+
+/** Starts the post-match ad before `onContinue` when the results screen still owes one; false means navigate directly. */
+export function continueFromResults(onContinue: () => void): boolean {
+  const active = activeResultsExit;
+  if (!active || active.busy.current || attemptedMatches.has(active.matchKey)) return false;
+  void active.leave(onContinue);
+  return true;
+}
+
 export function usePostMatchExit(matchKey: string, completed: boolean, onHome: () => void) {
   const busy = useRef(false);
   const [leaving, setLeaving] = useState(false);
@@ -48,6 +60,13 @@ export function usePostMatchExit(matchKey: string, completed: boolean, onHome: (
       else { log('continued'); (onContinue ?? onHome)(); }
     }
   }, [completed, matchKey, onHome]);
+
+  useEffect(() => {
+    if (!completed) return;
+    const entry = { matchKey, busy, leave };
+    activeResultsExit = entry;
+    return () => { if (activeResultsExit === entry) activeResultsExit = null; };
+  }, [completed, matchKey, leave]);
 
   return { leaving, leave };
 }

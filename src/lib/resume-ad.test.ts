@@ -55,11 +55,11 @@ describe('return-away Home lifecycle', () => {
     stop(); startScreen.mockReturnValue(false); expect(allowed()).toBe(false);
     startScreen.mockReturnValue(true); expect(allowed()).toBe(false);
   });
-  it('requires 20 seconds away, not 19,999 ms', async () => {
-    const h = await harness(); h.state(false); await vi.advanceTimersByTimeAsync(19_999); h.state(true);
+  it('requires 10 seconds away, not 9,999 ms', async () => {
+    const h = await harness(); h.state(false); await vi.advanceTimersByTimeAsync(9_999); h.state(true);
     expect(h.show).not.toHaveBeenCalled();
     expect(h.opportunity).toHaveBeenCalledExactlyOnceWith('appOpen', 'resume', 'skipped', 'away_too_short');
-    h.state(false); await vi.advanceTimersByTimeAsync(20_000); h.state(true); await vi.advanceTimersByTimeAsync(0);
+    h.state(false); await vi.advanceTimersByTimeAsync(10_000); h.state(true); await vi.advanceTimersByTimeAsync(0);
     expect(h.show).toHaveBeenCalledOnce(); expect(h.show.mock.calls[0][1]).toBe('resume');
   });
   it('drops returns outside Home and never defers to a later Home visit', async () => {

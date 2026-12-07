@@ -80,7 +80,7 @@ async function tryPendingPostMatchAd(canShow: () => boolean): Promise<boolean> {
 let startupAdChecked = false;
 /** Module-level so it survives HomePage remounts while the app is in background. */
 let backgroundedAt = 0;
-const RESUME_AD_MIN_AWAY_MS = 20_000;
+const RESUME_AD_MIN_AWAY_MS = 10_000;
 /** Leaving Home or backgrounding permanently invalidates the current return. */
 let resumeHomeEpoch = 0;
 let resumeWatcherInstalled = false;

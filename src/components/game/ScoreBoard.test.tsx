@@ -171,3 +171,34 @@ describe('ScoreBoard last-placed highlight', () => {
     expect(container.querySelector('[data-placed-highlight]')).toBeNull();
   });
 });
+
+describe('ScoreBoard open-row ring colour', () => {
+  const twoPlayers: Player[] = [
+    { id: 'player-1', name: 'Simon P', scores: {} },
+    { id: 'player-2', name: 'Björn M', scores: {} },
+  ];
+
+  const openRowBorder = (currentPlayerIndex: number) => {
+    const { container } = render(
+      <ScoreBoard
+        players={twoPlayers}
+        currentPlayerIndex={currentPlayerIndex}
+        possibleScores={possibleScores}
+        onSelectCategory={vi.fn()}
+        rollsLeft={2}
+      />
+    );
+    const open = container.querySelectorAll('[data-open-row="true"]');
+    expect(open.length).toBeGreaterThan(0);
+    return Array.from(open).map((el) => (el as HTMLElement).style.borderColor);
+  };
+
+  it('rings open rows in the colour of the player whose turn it is', () => {
+    expect(openRowBorder(0)[0]).toContain('36');
+    expect(openRowBorder(1)[0]).toContain('210');
+  });
+
+  it('does not reuse the same colour for both players', () => {
+    expect(openRowBorder(0)[0]).not.toBe(openRowBorder(1)[0]);
+  });
+});

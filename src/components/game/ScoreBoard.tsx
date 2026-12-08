@@ -337,6 +337,7 @@ export function ScoreBoard({ players, currentPlayerIndex, possibleScores: reques
   const renderRow = (cat: Category, idx: number) => {
     const renderedRowIndex = CATEGORIES.findIndex(c => c.id === cat.id);
     const currentPlayer = players[currentPlayerIndex];
+    const turnHsl = PLAYER_HSL[currentPlayerIndex] ?? PLAYER_HSL[0];
     const isScored = !!currentPlayer && currentPlayer.scores[cat.id] !== undefined && currentPlayer.scores[cat.id] !== null;
     const possibleScore = possibleScores?.[cat.id];
     const canSelectRow = !!currentPlayer && !isScored && possibleScore !== undefined && rollsLeft < 3 && !selectionDisabled;
@@ -417,10 +418,12 @@ export function ScoreBoard({ players, currentPlayerIndex, possibleScores: reques
           className={cn(
             catName(cat.id).length > 11 ? "text-[9px] sb-fs-s tracking-tight" : "text-[11px] sb-fs-s",
             " font-medium leading-none whitespace-nowrap overflow-hidden text-ellipsis block w-full rounded-full px-1.5 py-[3px] border transition-colors duration-300",
-            currentPlayer && !isScored
-              ? 'border-yatzy-highlight/55 bg-yatzy-highlight/10 text-yatzy-text/90'
-              : 'border-transparent text-yatzy-text/45',
+            currentPlayer && !isScored ? 'text-yatzy-text/90' : 'border-transparent text-yatzy-text/45',
           )}
+          style={currentPlayer && !isScored ? {
+            borderColor: `hsla(${turnHsl.split(' ').join(', ')}, 0.55)`,
+            backgroundColor: `hsla(${turnHsl.split(' ').join(', ')}, 0.10)`,
+          } : undefined}
         >{catName(cat.id)}</span>
       </div>
       {Array.from({ length: SLOT_COUNT }).map((_, i) => renderCell(cat, i))}

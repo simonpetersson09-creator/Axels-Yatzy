@@ -194,8 +194,8 @@ describe('ScoreBoard open-row ring colour', () => {
   };
 
   it('rings open rows in the colour of the player whose turn it is', () => {
-    expect(openRowBorder(0)[0]).toContain('36');
-    expect(openRowBorder(1)[0]).toContain('210');
+    expect(openRowBorder(0)[0]).toContain('155');
+    expect(openRowBorder(1)[0]).toContain('350');
   });
 
   it('does not reuse the same colour for both players', () => {

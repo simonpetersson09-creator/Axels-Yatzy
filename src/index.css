@@ -461,14 +461,14 @@
     --yatzy-highlight: 195 50% 14%;
     --yatzy-section-header: 40 20% 93%;
     --yatzy-sum-row: 38 22% 90%;
-    --yatzy-player1: 36 82% 52%;
-    --yatzy-player2: 210 70% 52%;
-    --yatzy-player3: 155 60% 42%;
-    --yatzy-player4: 350 65% 52%;
-    --yatzy-player1-soft: 36 70% 92%;
-    --yatzy-player2-soft: 210 60% 92%;
-    --yatzy-player3-soft: 155 50% 92%;
-    --yatzy-player4-soft: 350 55% 93%;
+    --yatzy-player1: 155 60% 42%;
+    --yatzy-player2: 350 65% 52%;
+    --yatzy-player3: 210 70% 52%;
+    --yatzy-player4: 36 82% 52%;
+    --yatzy-player1-soft: 155 50% 92%;
+    --yatzy-player2-soft: 350 55% 93%;
+    --yatzy-player3-soft: 210 60% 92%;
+    --yatzy-player4-soft: 36 70% 92%;
   }
 }
 

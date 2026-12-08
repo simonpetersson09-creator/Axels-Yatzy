@@ -14,10 +14,10 @@ interface TurnIndicatorProps {
 }
 
 const PLAYER_COLORS = [
-  '36 82% 52%', // P1 amber
-  '210 70% 52%', // P2 blue
-  '155 60% 42%', // P3 green
-  '350 65% 52%', // P4 red
+  '155 60% 42%', // P1 green
+  '350 65% 52%', // P2 red
+  '210 70% 52%', // P3 blue
+  '36 82% 52%', // P4 amber
 ];
 
 export function TurnIndicator({

@@ -409,10 +409,19 @@ export function ScoreBoard({ players, currentPlayerIndex, possibleScores: reques
       style={{ WebkitTapHighlightColor: 'transparent', touchAction: 'manipulation' }}
     >
       <div className={cn(
-        'flex-shrink-0 px-1.5 border-r border-yatzy-line/40 flex items-center', ROW_H, LABEL_W,
+        'flex-shrink-0 px-1 border-r border-yatzy-line/40 flex items-center', ROW_H, LABEL_W,
         idx % 2 === 0 ? 'bg-yatzy-bg' : 'bg-yatzy-section-header/50',
       )}>
-        <span className={cn(catName(cat.id).length > 11 ? "text-[9px] sb-fs-s tracking-tight" : "text-[11px] sb-fs-s", " font-medium text-yatzy-text/80 leading-none whitespace-nowrap overflow-hidden text-ellipsis block w-full")}>{catName(cat.id)}</span>
+        <span
+          data-open-row={currentPlayer && !isScored ? 'true' : undefined}
+          className={cn(
+            catName(cat.id).length > 11 ? "text-[9px] sb-fs-s tracking-tight" : "text-[11px] sb-fs-s",
+            " font-medium leading-none whitespace-nowrap overflow-hidden text-ellipsis block w-full rounded-full px-1.5 py-[3px] border transition-colors duration-300",
+            currentPlayer && !isScored
+              ? 'border-yatzy-highlight/55 bg-yatzy-highlight/10 text-yatzy-text/90'
+              : 'border-transparent text-yatzy-text/45',
+          )}
+        >{catName(cat.id)}</span>
       </div>
       {Array.from({ length: SLOT_COUNT }).map((_, i) => renderCell(cat, i))}
     </button>
